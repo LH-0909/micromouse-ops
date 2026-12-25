@@ -1,0 +1,4 @@
+# Optional MAVLink support. Demo and preview only need the standard library.
+pymavlink>=2.4.40
+# Required when connecting to a local flight controller over USB.
+pyserial>=3.5

@@ -1,0 +1,281 @@
+/* Both arena entry points share the same warm glass surfaces. Keep the
+   printable experiment report, canvas measurements and grid layout intact. */
+@font-face {
+  font-family:Kanit;
+  src:url(../assets/fonts/5d29dc62eb6f28731b99b2a4df95c0a7c5a8cd83f28ac06598dd78618a77c53e.woff2) format("woff2");
+  font-weight:500;
+  font-display:swap;
+}
+@media screen {
+  :root {
+    --arena:#f4f2ee;
+    --surface:#fffefa;
+    --surface2:#ece9e5;
+    --metal:#524f4b;
+    --accent:var(--mg-accent);
+    --accent-strong:var(--mg-rust);
+    --accent-ink:white;
+    --ink:var(--mg-ink);
+    --sub:#5e5954;
+    --muted:#6c645c;
+    --blue:var(--mg-rust);
+    --blue2:#8f330e;
+    --line:#45382e24;
+    --pale:#fcf4ee;
+    --control-edge:#483b312e;
+    --control-bg:linear-gradient(165deg,#ffffffdb,#ffffff6b);
+    --control-shadow:inset 0 1px 0 #fff,0 2px 4px #3d2d2109;
+    --well:linear-gradient(155deg,#e9e6e375,#fff9);
+    --sheet-radius:17px;
+    color-scheme:light;
+    background:var(--arena);
+    color:var(--ink);
+    scrollbar-color:#b9aea6 #efece9;
+  }
+  body {
+    min-height:100dvh;
+    color:var(--ink);
+    background:
+      radial-gradient(ellipse 49% 69% at 98% 1%,#e89b693d,transparent 76%),
+      radial-gradient(ellipse 67% 77% at 0% 10%,#fff,transparent 76%),
+      radial-gradient(ellipse 57% 65% at 82% 102%,#adaba829,transparent 74%),
+      linear-gradient(122deg,#efebe7 0%,#f5f3f0 48%,#edeae6 100%);
+    background-attachment:fixed;
+  }
+  body ::selection {background:#ffceae;color:#2e160d}
+  body a {color:var(--mg-rust)}
+  body :is(button,a,input,select,textarea,canvas):focus-visible {outline:2px solid #c64912;outline-offset:3px}
+  body button:disabled {opacity:.52}
+  body :is(h1,h2,h3,.empty b,.metric strong,.race-v3 .lane-aside .metric strong,
+    .kpi strong,.pill b,.arena-match-title strong,.arena-stage-lead h2) {color:var(--ink)}
+  body :is(.muted,.loading,.empty,.fieldnote,.field,.check,.seek,.v3-label,.v3-small,
+    .legend,.frame-label,.lane-state,.metric span,.kpi label,.kpi small,.lane-aside h3,
+    .race-v3 .lane-aside .metric,.arena-match-title small,.arena-stage-lead span) {color:var(--sub)}
+  body :is(.kpi strong,.metric strong,.arena-stat strong,.arena-ranking-row b,.arena-score) {
+    font-family:Kanit,"Segoe UI","Microsoft YaHei UI",sans-serif;
+    font-weight:500;
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* Blur only overlapping surfaces. The large static panels see a diffuse background. */
+  body #top {
+    background:linear-gradient(116deg,#211f1df7,#151413f5 62%,#27221ef2);
+    border-color:#ffffff29;
+    box-shadow:inset 0 -1px 0 #ffffff0c,0 5px 16px #29160714;
+  }
+  body #top,body .arena-drawer,body .arena-statband,body #toast {
+    -webkit-backdrop-filter:var(--mg-blur);
+    backdrop-filter:var(--mg-blur);
+  }
+  body .arena-brand {color:var(--mg-text);font:italic 500 19px/1 Kanit,sans-serif;letter-spacing:.025em}
+  body .arena-brand small {color:var(--mg-muted);letter-spacing:.10em}
+  body .arena-nav {color:#dedad4}
+  body .arena-nav:hover,body .arena-nav.is-current {
+    color:var(--mg-flame);border-color:var(--mg-flame);background:linear-gradient(transparent 30%,#ff874117);
+  }
+  body .arena-runtime {background:#fff1;border-color:#ffffff26;border-radius:20px;color:var(--mg-text)}
+  body .arena-runtime i {background:var(--mg-flame);box-shadow:0 0 9px #ff7c385c}
+  body .arena-stage-lead i {background:var(--accent)}
+  body #side .arena-drawer {
+    background:var(--mg-pane),#171513d9;
+    border-color:var(--mg-edge);
+    border-radius:var(--sheet-radius);
+    box-shadow:var(--mg-shadow);
+    max-height:calc(100dvh - var(--top) - 8px);
+    overflow-y:auto;
+  }
+  body .arena-drawer-head {color:var(--mg-flame)}
+  body :is(.arena-mob,.arena-drawer .secondary,.arena-drawer .btn) {
+    border:1px solid #fff3;border-radius:9px;background:#fff1;color:var(--mg-text);
+  }
+  body .arena-drawer .secondary:is(:hover,.is-current) {
+    background:#ff73361a;border-color:#ff976d80;color:var(--mg-flame);
+  }
+  body .arena-page-heading {
+    background:linear-gradient(112deg,#ffffff54,#ffffff10 54%,#ffede327);
+    border-color:var(--line);
+    box-shadow:inset 0 -1px 0 #ffffffe6;
+  }
+  body .arena-page-heading .arena-inner {min-height:110px}
+  body .arena-heading-content h1 {font-size:clamp(27px,2.55vw,36px);letter-spacing:.02em}
+  body .arena-heading-content p {color:var(--sub);font-size:13px}
+  body :is(.arena-page-tick,.arena-page-tick b,.arena-overline,.arena-textlink,.kicker,.crumb) {color:var(--mg-rust)}
+  body .arena-page-tick span,body .arena-overline span {background:var(--accent)}
+  body .arena-motif {
+    width:51%;right:0;transform:none;
+    background:linear-gradient(122deg,transparent 12%,#ffffff22 46%,#ffffff8a 46.2%,transparent 46.5% 51%,#ffffff7d 51.2%,transparent 65%,#ffffff3b);
+  }
+  body :is(.section,.arena-stage,.arena-match,.arena-standings,.arena-statband,.arena-module) {
+    background:var(--mg-paper,linear-gradient(142deg,#ffffffea,#fffdfabf));
+    border:1px solid var(--mg-paper-edge,#fff);
+    border-radius:var(--sheet-radius);
+    box-shadow:var(--mg-paper-shadow,0 8px 21px #2318110e);
+  }
+  body .sec-head {
+    background:linear-gradient(113deg,#ffffff9c,#fff2);
+    border-color:var(--line);color:var(--ink);
+  }
+  body .sec-head h2 {font-size:14px;letter-spacing:.02em}
+  body :is(.sec-head .ico,.v3-head .ico,.kpi label .ico) {color:var(--mg-accent)}
+  body :is(.tagbar,.legend-box,.v3-section + .v3-section,.v3-nav-divider,.metric) {border-color:var(--line)}
+  body .actionstrip {background:#30261e05}
+  body :is(.btn,.v3-scene,.worktile,.algo-btn) {
+    border-color:var(--control-edge);border-radius:9px;
+    background:var(--control-bg);box-shadow:var(--control-shadow);
+    color:#302b28;text-shadow:none;
+  }
+  body :is(.btn,.v3-scene,.worktile,.algo-btn):hover:not(:disabled) {
+    background:#fff9f4;border-color:#e08c5e;color:var(--mg-rust);
+  }
+  body .btn.primary,body .btn.green {
+    background:var(--mg-action);color:white;border-color:#ae3d0fb3;
+    box-shadow:var(--mg-action-shadow);
+  }
+  body .btn:is(.primary,.green):hover:not(:disabled) {background:#aa370b;color:white}
+  body :is(.btn.soft,.btn.sel,.algo-btn.sel,.v3-tab[aria-selected=true]) {
+    color:var(--mg-rust);
+    background:linear-gradient(#fff8f3,#ffede0);
+    border-color:#dc693aae;
+    box-shadow:inset 0 1px 0 white,0 2px 6px #b34b1012;
+  }
+  body .btn.danger {color:#9b3027;border-color:#b4443557;background:#fff3ef}
+  body :is(.pill,.status,.badge,.v3-chip,.v3-preview-note,.code) {
+    background:#36291f0c;color:#514740;border-color:var(--line);border-radius:8px;
+  }
+  body .badge {font-size:11px}
+  body .status.good,body .badgeLive,body .badge:is(.ok,.good) {color:#49423a;background:#e9e6df;border-color:#ad9e89}
+  body .status.bad,body .badge.warn {color:#9c380e;background:#ffeadb;border-color:#cb6b3769}
+  body .badge:is(.err,.bad) {color:#8d2316;background:#f9e2dc}
+  body :is(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea),
+  body .field input:not([type=checkbox]):not([type=range]),body .field select,body .compact,body .v3-agent input {
+    background:var(--well);
+    border:1px solid var(--control-edge);
+    border-radius:8px;
+    box-shadow:inset 0 2px 3px #2c1c1208;
+    color:var(--ink);
+  }
+  body option {background:#fffefa;color:var(--ink)}
+  body :is(input,textarea)::placeholder {color:#6c645c;opacity:1}
+  body input[type=range],body .field input[type=range],body .check input,body input[type=checkbox],body input[type=radio] {accent-color:var(--accent)}
+  body .v3-slider {color:var(--sub)}
+  body .v3-slider output {color:var(--mg-rust)}
+  body .v3-tabs {background:var(--well);border-color:var(--line);border-radius:13px}
+  body .v3-tab {border-radius:9px;color:var(--sub)}
+  body .v3-tab:hover {color:var(--mg-rust)}
+  body .v3-scene small {color:var(--sub)}
+
+  /* Keep the drawing buffer sharp and all map and algorithm colours semantic. */
+  body :is(.board,.v3-board,.bigboard,.lab-board) {
+    background:#1a1918;border:1px solid #1b1815;border-radius:10px;
+    box-shadow:inset 0 1px 8px #06050361;
+  }
+  body .legend i {box-shadow:inset 0 0 0 1px #43382e33}
+  body .legend .initial {color:#181614;font-weight:700}
+  body .lane .sec-head {border-top-color:var(--lane)}
+  body .lane .sec-head .tag-num {color:var(--lane);background:var(--lane-bg);border-radius:7px}
+  body .progress,body .progress i {border-radius:10px}
+  body .progress {background:#201a1615}
+  body :is(.chart,.v3-mini-graph) svg text {fill:var(--sub)}
+  body :is(.chart,.v3-mini-graph) .axis {stroke:#62584e38}
+  body .v3-palette {border-color:var(--line);background:linear-gradient(90deg,#362820,#895231,#ecb283)}
+  body .tablewrap {background:#fff4;scrollbar-color:#ac9b8f transparent}
+  body .tablewrap thead,body th {background:#f0ede9;color:#423a35}
+  body td,body th {border-bottom-color:#55463920}
+  body tbody tr {color:#302c28}
+  body tbody tr:nth-child(even) {background:#39271b07}
+  body .v3-table tbody tr[data-pick]:hover {background:#f7843a15}
+  body .rankfirst {background:#e75c1415!important;color:var(--mg-rust)}
+  body .timeline div,body .mini-kpis div,body .notes {
+    color:var(--sub);background:#3a2b2108;border-color:var(--line);border-radius:8px;
+  }
+  body .timeline b {color:var(--mg-rust)}
+  body .v3-lab-result,body .v3-success {background:#352c200b;color:#3c362f;border-color:#52402b28}
+  body .v3-warning {background:#e8681e13;color:#893810;border-color:#ca632843}
+  body #toast {background:#24211ef2;color:#fffaf3;border:1px solid #fffbf347;box-shadow:var(--mg-shadow)}
+  body #toast.err {background:#592920f2;color:#ffebe4;border-color:#e8867985}
+  #python-engine-badge {
+    position:static!important;
+    width:fit-content;
+    margin:0 18px 8px auto;
+    background:#fff9!important;
+    border-color:var(--line)!important;
+    color:var(--sub)!important;
+    border-radius:7px;
+  }
+
+  /* Match centre and the standalone overview */
+  body .arena-match {border-radius:13px}
+  body .arena-match-index {
+    color:var(--mg-rust);border-radius:9px;background:#ffede0;border-color:#eb926057;
+  }
+  body .arena-match-facts span {background:var(--well);border-color:var(--line);color:var(--sub);border-radius:7px}
+  body .arena-match-facts b {color:var(--ink)}
+  body .arena-stage {background:#f4f1ed78;border-color:#fff;box-shadow:inset 0 1px 0 #fffd}
+  body .arena-lane {border-radius:12px;box-shadow:0 2px 7px #3f281414}
+  body .arena-hero {background:linear-gradient(120deg,#faf9f7 18%,#eae5e0 65%,#d8cabc);border-color:var(--line)}
+  body .arena-hero::before {
+    background:repeating-linear-gradient(0deg,#4938300c 0 1px,transparent 1px 38px),
+      repeating-linear-gradient(90deg,#4938300c 0 1px,transparent 1px 38px);
+  }
+  body .arena-hero-ink {background:radial-gradient(ellipse at 60% 67%,#f572272e,transparent 60%)}
+  body .arena-hero-fade {
+    background:linear-gradient(91deg,#faf9f7 1%,#faf9f7f5 26%,#faf9f790 50%,transparent 76%),
+      linear-gradient(0deg,#eae5e0d6,transparent 32%);
+  }
+  body .arena-hero h1 {color:var(--ink);letter-spacing:-.04em}
+  body .arena-hero h1 span {color:var(--mg-rust);letter-spacing:-.015em}
+  body .arena-hero p,body .arena-results p {color:#453c35}
+  body .arena-overline b,body .arena-hero-caption {color:var(--sub)}
+  body .arena-hero-caption {background:#fffcf5cf;border-radius:10px;padding:6px 12px;text-shadow:none}
+  body .arena-hero-caption strong {color:var(--mg-rust)}
+  body .arena-stat + .arena-stat,body .arena-stat:nth-child(n+3) {border-color:var(--line)}
+  body .arena-stat span,body .arena-stat small {color:var(--sub)}
+  body .arena-stat strong,body .arena-front-section h2 {color:var(--ink)}
+  body .arena-module {color:var(--ink)}
+  body .arena-module:hover {background:#fff9f1;border-color:#d0784a70}
+  body .arena-module-top,body .arena-module-copy span {color:var(--sub)}
+  body .arena-module-copy small,body .arena-module > .ico,body .arena-ranking-row b {color:var(--mg-rust)}
+  body .arena-module-art i {border-color:#aa8368;background:repeating-linear-gradient(90deg,#653c240e 0 1px,transparent 1px 11px)}
+  body .arena-module-art i:nth-child(3),body .module-planner i:nth-child(2) {border-color:#ce581f}
+  body .arena-results,body .arena-footer,body .arena-ranking-row {border-color:var(--line)}
+  body .arena-footer,body .arena-score small {color:var(--sub)}
+  body .arena-ranking-row {color:var(--ink)}
+  body .arena-ranking-row.headings {color:var(--sub);background:#44230c09}
+  body .arena-standings {overflow:hidden}
+  .arena-terrain {filter:drop-shadow(0 18px 16px #2615082b)}
+  .is-base {fill:#302c29;stroke:#504942}
+  .is-plinth {fill:#1a1816;stroke:#443b35}
+  .is-floor {fill:#433d3765;stroke:#d8cbc142}
+  .under-wall {fill:#211e1b}
+  .is-route {fill:#ff7c364a;stroke:#ff8b50}
+  .is-wall-a {fill:#37322f;stroke:#50473f}
+  .is-wall-b {fill:#524942;stroke:#695b4f}
+  .is-wall-top {fill:#9b9189;stroke:#ddd0c5}
+  .is-line,.is-line-glow {stroke:#ff8044}
+
+  @media (max-width:650px) {
+    :root {--sheet-radius:14px}
+    body {background-attachment:scroll}
+    body .arena-hero-fade {background:linear-gradient(90deg,#faf9f7f2,#f9f6f1b5 60%,transparent),linear-gradient(0deg,#edeae6ce,transparent 44%)}
+    body .arena-heading-content p {font-size:12px}
+    body .arena-heading-actions .btn {padding-inline:9px}
+    body .arena-page-heading .arena-inner {padding-block:13px}
+    body .arena-heading-content h1 {font-size:26px}
+    body .arena-runtime {font-size:10px}
+  }
+  @media (max-width:370px) {
+    body .arena-race .lanes {grid-template-columns:minmax(0,1fr)}
+    body .arena-telemetry .controlgrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    body .arena-top-wrap,body .arena-top-end {gap:7px}
+    body .arena-brand {font-size:16px}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    body :is(.btn,.arena-nav,.v3-tab,.v3-scene,.arena-module) {
+      transition:box-shadow .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+    }
+  }
+  @media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+    body #top {background:var(--mg-ink)}
+    body .btn,body .v3-tab,body .arena-match-facts span {border-color:#87796f}
+  }
+}

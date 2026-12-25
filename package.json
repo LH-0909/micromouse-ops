@@ -1,0 +1,30 @@
+{
+  "name": "micromouse-delta-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Micromouse Delta navigation, 3D aerial inspection and SITL telemetry",
+  "scripts": {
+    "start": "node start-python.mjs",
+    "start:demo": "node server.mjs",
+    "start:watch": "node apple-proxy.mjs",
+    "test": "node --test tests/volume.mjs tests/world-planner.mjs tests/amap-traffic.mjs tests/drone-planner.mjs tests/drone-mission.mjs tests/drone-cruise.mjs tests/studio-model.mjs tests/traffic-detail.mjs tests/footprints.mjs tests/transit.mjs tests/road-static.mjs",
+    "verify:inspection": "node verify-inspection.mjs && node verify-drone.mjs && node verify-drone-complete.mjs && node verify-drone-bridge.mjs",
+    "verify:studio": "node verify-studio.mjs",
+    "verify:maps": "node tests/amap-ui.mjs && node tests/geo-tools.mjs",
+    "verify:glass": "node verify-glass.mjs",
+    "verify:cruise": "node verify-cruise.mjs",
+    "verify:editor": "node verify-route-editor.mjs",
+    "verify:devices": "node verify-devices.mjs",
+    "verify:sitl": "node verify-sitl.mjs",
+    "verify:release": "node verify-inspection-package.mjs",
+    "verify:volume": "node verify-volume.mjs",
+    "verify": "node verify.mjs",
+    "verify:compute": "node verify-compute.mjs",
+    "verify:python": "node verify-python.mjs",
+    "verify:world": "node verify-world.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.0"
+  }
+}

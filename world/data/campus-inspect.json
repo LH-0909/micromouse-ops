@@ -1,0 +1,2609 @@
+[
+ {
+  "type": "way",
+  "id": "33276099",
+  "tags": {
+   "highway": "residential"
+  },
+  "pts": 10,
+  "center": [
+   121.55254637,
+   38.867713179999996
+  ]
+ },
+ {
+  "type": "way",
+  "id": "33277427",
+  "tags": {
+   "highway": "living_street"
+  },
+  "pts": 10,
+  "center": [
+   121.54817272,
+   38.86903484
+  ]
+ },
+ {
+  "type": "way",
+  "id": "232743953",
+  "tags": {
+   "leisure": "pitch"
+  },
+  "pts": 6,
+  "center": [
+   121.54886503333334,
+   38.86894303333333
+  ]
+ },
+ {
+  "type": "way",
+  "id": "376995679",
+  "tags": {
+   "addr:city": "大连市",
+   "addr:district": "沙河口区",
+   "addr:housenumber": "52号",
+   "addr:province": "辽宁省",
+   "addr:street": "黑石礁街",
+   "building": "university",
+   "building:levels": "7",
+   "name": "大连海洋大学实验楼"
+  },
+  "pts": 19,
+  "center": [
+   121.55050793157895,
+   38.8686107
+  ]
+ },
+ {
+  "type": "way",
+  "id": "376995681",
+  "tags": {
+   "building": "university",
+   "building:levels": "4",
+   "name": "第一教学楼"
+  },
+  "pts": 26,
+  "center": [
+   121.55055585384616,
+   38.867130142307694
+  ]
+ },
+ {
+  "type": "way",
+  "id": "376997973",
+  "tags": {
+   "leisure": "pitch",
+   "name": "海洋大学运动场"
+  },
+  "pts": 24,
+  "center": [
+   121.55159162083334,
+   38.8691218875
+  ]
+ },
+ {
+  "type": "way",
+  "id": "376999915",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 7,
+  "center": [
+   121.55063922857143,
+   38.87051412857143
+  ]
+ },
+ {
+  "type": "way",
+  "id": "376999917",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 8,
+  "center": [
+   121.5513474625,
+   38.8704325875
+  ]
+ },
+ {
+  "type": "way",
+  "id": "376999918",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 7,
+  "center": [
+   121.55061288571429,
+   38.87020084285714
+  ]
+ },
+ {
+  "type": "way",
+  "id": "377001634",
+  "tags": {
+   "building": "yes",
+   "name": "大连海洋大学行政楼"
+  },
+  "pts": 5,
+  "center": [
+   121.55278458000001,
+   38.86665316
+  ]
+ },
+ {
+  "type": "way",
+  "id": "499472244",
+  "tags": {
+   "building": "yes",
+   "building:levels": "6",
+   "name": "海养楼"
+  },
+  "pts": 18,
+  "center": [
+   121.54945798888889,
+   38.86617095
+  ]
+ },
+ {
+  "type": "way",
+  "id": "499472245",
+  "tags": {
+   "building": "yes",
+   "name": "农业部重点实验室"
+  },
+  "pts": 14,
+  "center": [
+   121.54866175714287,
+   38.866326949999994
+  ]
+ },
+ {
+  "type": "way",
+  "id": "499472246",
+  "tags": {
+   "building": "yes",
+   "building:levels": "7",
+   "name": "三舍"
+  },
+  "pts": 5,
+  "center": [
+   121.54877570000001,
+   38.8668008
+  ]
+ },
+ {
+  "type": "way",
+  "id": "499472247",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55152772000001,
+   38.86772826
+  ]
+ },
+ {
+  "type": "way",
+  "id": "499472248",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55301263999999,
+   38.868017099999996
+  ]
+ },
+ {
+  "type": "way",
+  "id": "507980112",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55344443999999,
+   38.86770262
+  ]
+ },
+ {
+  "type": "way",
+  "id": "507980113",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55337974,
+   38.86784538
+  ]
+ },
+ {
+  "type": "way",
+  "id": "507980114",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55300059999999,
+   38.86760096
+  ]
+ },
+ {
+  "type": "way",
+  "id": "507980115",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.5529058,
+   38.86776444
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516350054",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55428182,
+   38.869775000000004
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516350055",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55406258000001,
+   38.86969194
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516350056",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55384464,
+   38.86960778
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516350057",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55361396,
+   38.86954738
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516350058",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55338944,
+   38.869477180000004
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516350059",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55312503999998,
+   38.86942808
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516350060",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55399150000001,
+   38.86993579999999
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516350061",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 9,
+  "center": [
+   121.55343982222222,
+   38.86977957777778
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516350062",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 9,
+  "center": [
+   121.55270664444444,
+   38.86956861111111
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516350063",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55383437999998,
+   38.87017076
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516350064",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 9,
+  "center": [
+   121.5532614888889,
+   38.870017011111116
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516350065",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 9,
+  "center": [
+   121.55256246666666,
+   38.86982776666667
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516351780",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55370806,
+   38.8704349
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516351781",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55312168,
+   38.870284860000005
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516351782",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 9,
+  "center": [
+   121.5524457,
+   38.87010102222222
+  ]
+ },
+ {
+  "type": "way",
+  "id": "516351783",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 13,
+  "center": [
+   121.55239723076923,
+   38.87047071538462
+  ]
+ },
+ {
+  "type": "way",
+  "id": "528652580",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.54808116,
+   38.87056496
+  ]
+ },
+ {
+  "type": "way",
+  "id": "528652581",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.5487499,
+   38.87060242
+  ]
+ },
+ {
+  "type": "way",
+  "id": "528652582",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 7,
+  "center": [
+   121.54916925714285,
+   38.8705719
+  ]
+ },
+ {
+  "type": "way",
+  "id": "528652583",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 7,
+  "center": [
+   121.54976644285715,
+   38.87055124285714
+  ]
+ },
+ {
+  "type": "way",
+  "id": "680089585",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 13,
+  "center": [
+   121.54972455384616,
+   38.869824276923076
+  ]
+ },
+ {
+  "type": "way",
+  "id": "680089586",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 6,
+  "center": [
+   121.54874318333333,
+   38.86948315
+  ]
+ },
+ {
+  "type": "way",
+  "id": "680089587",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 7,
+  "center": [
+   121.54850071428572,
+   38.87007774285714
+  ]
+ },
+ {
+  "type": "way",
+  "id": "680089588",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 6,
+  "center": [
+   121.55079118333333,
+   38.86936338333334
+  ]
+ },
+ {
+  "type": "way",
+  "id": "680095340",
+  "tags": {
+   "highway": "residential"
+  },
+  "pts": 5,
+  "center": [
+   121.55322174,
+   38.8701353
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813164768",
+  "tags": {
+   "highway": "unclassified",
+   "horse": "no",
+   "name": "青年路"
+  },
+  "pts": 12,
+  "center": [
+   121.55068101666667,
+   38.867801825
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813164769",
+  "tags": {
+   "highway": "service",
+   "horse": "no"
+  },
+  "pts": 8,
+  "center": [
+   121.549643225,
+   38.8667914
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177248",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 23,
+  "center": [
+   121.5511540826087,
+   38.866485204347825
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177249",
+  "tags": {
+   "highway": "service",
+   "oneway": "yes"
+  },
+  "pts": 30,
+  "center": [
+   121.55054326666666,
+   38.86674778
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177250",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 4,
+  "center": [
+   121.55124082500001,
+   38.86714975
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177251",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 2,
+  "center": [
+   121.55112825,
+   38.86763955
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177252",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 6,
+  "center": [
+   121.55080456666667,
+   38.868520133333334
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177253",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 3,
+  "center": [
+   121.54942153333333,
+   38.867968366666666
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177254",
+  "tags": {
+   "highway": "service",
+   "oneway": "yes"
+  },
+  "pts": 34,
+  "center": [
+   121.54810008529412,
+   38.86725480882353
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177255",
+  "tags": {
+   "highway": "service",
+   "oneway": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.54799562000001,
+   38.86714616
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177256",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 4,
+  "center": [
+   121.5485653,
+   38.868128275000004
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177257",
+  "tags": {
+   "addr:city": "大连市",
+   "addr:district": "沙河口区",
+   "addr:housenumber": "52号",
+   "addr:province": "辽宁省",
+   "addr:street": "黑石礁街",
+   "building": "university",
+   "building:levels": "6",
+   "name": "大连海洋大学文夫图书馆"
+  },
+  "pts": 15,
+  "center": [
+   121.54881958,
+   38.86801256666667
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177258",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 15,
+  "center": [
+   121.55009697333334,
+   38.86808482666667
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177259",
+  "tags": {
+   "building": "university",
+   "building:levels": "3",
+   "name": "学生食堂"
+  },
+  "pts": 9,
+  "center": [
+   121.54962498888888,
+   38.86854077777778
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177260",
+  "tags": {
+   "building": "university",
+   "building:levels": "4",
+   "name": "养殖楼",
+   "ref": "7#"
+  },
+  "pts": 5,
+  "center": [
+   121.54877326,
+   38.86755566000001
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177261",
+  "tags": {
+   "building": "university",
+   "building:levels": "6",
+   "name": "9#"
+  },
+  "pts": 6,
+  "center": [
+   121.54829490000002,
+   38.86752261666667
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813177262",
+  "tags": {
+   "building": "university",
+   "building:levels": "6",
+   "name": "8#"
+  },
+  "pts": 5,
+  "center": [
+   121.54845445999999,
+   38.867062239999996
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813350892",
+  "tags": {
+   "handrail": "yes",
+   "highway": "steps",
+   "incline": "down",
+   "tactile_paving": "no"
+  },
+  "pts": 2,
+  "center": [
+   121.55127519999999,
+   38.866805
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813350893",
+  "tags": {
+   "handrail": "no",
+   "highway": "steps",
+   "incline": "down"
+  },
+  "pts": 2,
+  "center": [
+   121.54994335,
+   38.866828749999996
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813350894",
+  "tags": {
+   "handrail": "no",
+   "highway": "steps",
+   "incline": "down"
+  },
+  "pts": 2,
+  "center": [
+   121.55007194999999,
+   38.866568150000006
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353191",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 9,
+  "center": [
+   121.54928465555557,
+   38.866038644444444
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353192",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 22,
+  "center": [
+   121.55274588181818,
+   38.866844936363634
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353193",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 2,
+  "center": [
+   121.5526958,
+   38.8669607
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353194",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 2,
+  "center": [
+   121.55132985,
+   38.866648049999995
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353195",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 2,
+  "center": [
+   121.55007330000001,
+   38.8668469
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353196",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 5,
+  "center": [
+   121.55004369999999,
+   38.86672236
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353197",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 3,
+  "center": [
+   121.54914043333333,
+   38.86641156666666
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353198",
+  "tags": {
+   "highway": "steps",
+   "incline": "up"
+  },
+  "pts": 3,
+  "center": [
+   121.5491363,
+   38.8667002
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353199",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 2,
+  "center": [
+   121.54947569999999,
+   38.86689715
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353200",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 27,
+  "center": [
+   121.55204075555555,
+   38.8662178074074
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353201",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 8,
+  "center": [
+   121.552111525,
+   38.866537075
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353202",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 8,
+  "center": [
+   121.551995575,
+   38.866602775
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353203",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 5,
+  "center": [
+   121.55155620000001,
+   38.86615168
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353204",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 12,
+  "center": [
+   121.55212343333334,
+   38.86569805833333
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353205",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 23,
+  "center": [
+   121.55113536956523,
+   38.86573974782609
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353206",
+  "tags": {
+   "leisure": "garden"
+  },
+  "pts": 30,
+  "center": [
+   121.55121704,
+   38.86595934666666
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353207",
+  "tags": {
+   "leisure": "pitch",
+   "name": "篮球场",
+   "sport": "basketball"
+  },
+  "pts": 5,
+  "center": [
+   121.54943298,
+   38.86737314
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353208",
+  "tags": {
+   "leisure": "pitch",
+   "name": "篮球场",
+   "sport": "basketball"
+  },
+  "pts": 6,
+  "center": [
+   121.54984731666667,
+   38.8678806
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353209",
+  "tags": {
+   "highway": "service",
+   "service": "emergency_access"
+  },
+  "pts": 2,
+  "center": [
+   121.55046,
+   38.8678766
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353210",
+  "tags": {
+   "building": "university",
+   "building:levels": "2",
+   "name": "创新创业学院"
+  },
+  "pts": 7,
+  "center": [
+   121.55083287142858,
+   38.86746677142857
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353211",
+  "tags": {
+   "building": "university"
+  },
+  "pts": 5,
+  "center": [
+   121.5507537,
+   38.86733112
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813353212",
+  "tags": {
+   "building": "university",
+   "building:levels": "8",
+   "name": "七舍"
+  },
+  "pts": 8,
+  "center": [
+   121.547950675,
+   38.8679621375
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813354165",
+  "tags": {
+   "highway": "service",
+   "oneway": "yes"
+  },
+  "pts": 2,
+  "center": [
+   121.55268655,
+   38.86910675
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813356892",
+  "tags": {
+   "building": "university",
+   "building:levels": "2",
+   "name": "俱乐部"
+  },
+  "pts": 5,
+  "center": [
+   121.54966704,
+   38.86825358
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813356893",
+  "tags": {
+   "building": "university"
+  },
+  "pts": 9,
+  "center": [
+   121.5506878111111,
+   38.86978782222222
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813378256",
+  "tags": {
+   "building": "university",
+   "building:levels": "3",
+   "name": "动力工程实验室"
+  },
+  "pts": 7,
+  "center": [
+   121.54914977142857,
+   38.86846808571429
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813378257",
+  "tags": {
+   "leisure": "pitch",
+   "name": "网球场地",
+   "sport": "tennis"
+  },
+  "pts": 7,
+  "center": [
+   121.55037182857143,
+   38.8675238
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813378258",
+  "tags": {
+   "building": "university",
+   "building:levels": "1"
+  },
+  "pts": 5,
+  "center": [
+   121.54886844,
+   38.866640860000004
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813378259",
+  "tags": {
+   "building": "university",
+   "building:levels": "1"
+  },
+  "pts": 6,
+  "center": [
+   121.54898108333333,
+   38.8664775
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835955",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 8,
+  "center": [
+   121.5520404875,
+   38.8662499875
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835956",
+  "tags": {
+   "highway": "steps",
+   "incline": "up"
+  },
+  "pts": 2,
+  "center": [
+   121.5507064,
+   38.8667253
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835957",
+  "tags": {
+   "highway": "steps",
+   "incline": "up"
+  },
+  "pts": 2,
+  "center": [
+   121.55061265,
+   38.866708349999996
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835958",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 7,
+  "center": [
+   121.550911,
+   38.86737947142857
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835959",
+  "tags": {
+   "building": "school"
+  },
+  "pts": 6,
+  "center": [
+   121.5472001,
+   38.868048249999994
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835960",
+  "tags": {
+   "building": "school"
+  },
+  "pts": 5,
+  "center": [
+   121.54645756,
+   38.86837756
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835961",
+  "tags": {
+   "building": "school"
+  },
+  "pts": 7,
+  "center": [
+   121.54742185714285,
+   38.86834615714286
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835962",
+  "tags": {
+   "building": "school"
+  },
+  "pts": 6,
+  "center": [
+   121.54788816666667,
+   38.86861415
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835963",
+  "tags": {
+   "building": "school"
+  },
+  "pts": 9,
+  "center": [
+   121.54786732222222,
+   38.868786533333335
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835964",
+  "tags": {
+   "building": "school"
+  },
+  "pts": 11,
+  "center": [
+   121.54804598181818,
+   38.86888726363637
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835965",
+  "tags": {
+   "building": "university",
+   "building:levels": "4",
+   "name": "二舍"
+  },
+  "pts": 9,
+  "center": [
+   121.54954411111112,
+   38.86704711111111
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835967",
+  "tags": {
+   "building": "university",
+   "name": "国际教育学院"
+  },
+  "pts": 11,
+  "center": [
+   121.54772811818181,
+   38.867218072727276
+  ]
+ },
+ {
+  "type": "way",
+  "id": "813835968",
+  "tags": {
+   "leisure": "garden"
+  },
+  "pts": 11,
+  "center": [
+   121.54778741818181,
+   38.8673412
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817388053",
+  "tags": {
+   "building": "university",
+   "name": "38#"
+  },
+  "pts": 8,
+  "center": [
+   121.5518047625,
+   38.8682036625
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817388060",
+  "tags": {
+   "building": "university",
+   "building:levels": "4",
+   "name": "中新合作学院"
+  },
+  "pts": 5,
+  "center": [
+   121.55165632,
+   38.86685552
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817388062",
+  "tags": {
+   "highway": "path"
+  },
+  "pts": 29,
+  "center": [
+   121.55091751379311,
+   38.865926513793106
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817388063",
+  "tags": {
+   "highway": "path"
+  },
+  "pts": 3,
+  "center": [
+   121.54725176666666,
+   38.866038833333334
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817397466",
+  "tags": {
+   "building": "university"
+  },
+  "pts": 6,
+  "center": [
+   121.54984596666667,
+   38.86647606666667
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817397467",
+  "tags": {
+   "building": "university"
+  },
+  "pts": 7,
+  "center": [
+   121.5498043,
+   38.86639405714286
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817397468",
+  "tags": {
+   "building": "university"
+  },
+  "pts": 5,
+  "center": [
+   121.54961036,
+   38.866344600000005
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817397469",
+  "tags": {
+   "building": "university"
+  },
+  "pts": 6,
+  "center": [
+   121.54973581666667,
+   38.86602156666667
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817397470",
+  "tags": {
+   "building": "university"
+  },
+  "pts": 10,
+  "center": [
+   121.54982774,
+   38.86618866
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817397471",
+  "tags": {
+   "building": "university"
+  },
+  "pts": 5,
+  "center": [
+   121.54915062,
+   38.86599298
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817397472",
+  "tags": {
+   "building": "university"
+  },
+  "pts": 5,
+  "center": [
+   121.54865584,
+   38.86623858
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817397473",
+  "tags": {
+   "building": "university"
+  },
+  "pts": 5,
+  "center": [
+   121.54842456000002,
+   38.86632864
+  ]
+ },
+ {
+  "type": "way",
+  "id": "817397474",
+  "tags": {
+   "building": "university"
+  },
+  "pts": 15,
+  "center": [
+   121.54812384666666,
+   38.866395086666664
+  ]
+ },
+ {
+  "type": "way",
+  "id": "840396222",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 10,
+  "center": [
+   121.54905005,
+   38.86993271
+  ]
+ },
+ {
+  "type": "way",
+  "id": "840396223",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 7,
+  "center": [
+   121.54924994285714,
+   38.86961475714286
+  ]
+ },
+ {
+  "type": "way",
+  "id": "840396224",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 11,
+  "center": [
+   121.54877378181818,
+   38.87007022727273
+  ]
+ },
+ {
+  "type": "way",
+  "id": "840396225",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 2,
+  "center": [
+   121.54750115,
+   38.8678335
+  ]
+ },
+ {
+  "type": "way",
+  "id": "840396226",
+  "tags": {
+   "highway": "steps",
+   "incline": "down"
+  },
+  "pts": 4,
+  "center": [
+   121.5475638,
+   38.8677661
+  ]
+ },
+ {
+  "type": "way",
+  "id": "840396227",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 3,
+  "center": [
+   121.54763603333333,
+   38.86766746666667
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843760963",
+  "tags": {
+   "leisure": "pitch"
+  },
+  "pts": 9,
+  "center": [
+   121.54568456666668,
+   38.8673737
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843760969",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.54787363999999,
+   38.86802742
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843760970",
+  "tags": {
+   "building": "yes",
+   "building:levels": "1",
+   "name": "水卡充值中心",
+   "ref": "35#"
+  },
+  "pts": 5,
+  "center": [
+   121.54821306,
+   38.86823076
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843760971",
+  "tags": {
+   "building": "yes",
+   "name": "36#"
+  },
+  "pts": 6,
+  "center": [
+   121.5485082,
+   38.8683743
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843760972",
+  "tags": {
+   "building": "yes",
+   "name": "菜鸟驿站"
+  },
+  "pts": 6,
+  "center": [
+   121.54839291666667,
+   38.868340133333334
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843760973",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 4,
+  "center": [
+   121.54868845,
+   38.8674187
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843760974",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 2,
+  "center": [
+   121.5489003,
+   38.867231399999994
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843760975",
+  "tags": {
+   "building": "yes",
+   "building:levels": "1",
+   "name": "32#"
+  },
+  "pts": 6,
+  "center": [
+   121.54894486666667,
+   38.86714333333333
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843760976",
+  "tags": {
+   "building": "yes",
+   "building:levels": "2",
+   "name": "教工食堂"
+  },
+  "pts": 15,
+  "center": [
+   121.54828378666666,
+   38.8672908
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843771820",
+  "tags": {
+   "highway": "service",
+   "service": "parking_aisle"
+  },
+  "pts": 5,
+  "center": [
+   121.5528456,
+   38.86622942
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843771821",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 11,
+  "center": [
+   121.5510804090909,
+   38.86588222727273
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843771822",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 2,
+  "center": [
+   121.550786,
+   38.86582195
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843771823",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 2,
+  "center": [
+   121.5509604,
+   38.865845300000004
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843771824",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.54995088000001,
+   38.86635366
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843771825",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.54957852,
+   38.865788020000004
+  ]
+ },
+ {
+  "type": "way",
+  "id": "843771847",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 3,
+  "center": [
+   121.55139073333333,
+   38.8700091
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157657",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 8,
+  "center": [
+   121.5520520125,
+   38.867384799999996
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157658",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 7,
+  "center": [
+   121.55202317142857,
+   38.867727699999996
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157685",
+  "tags": {
+   "highway": "service",
+   "oneway": "yes"
+  },
+  "pts": 2,
+  "center": [
+   121.5481614,
+   38.866955000000004
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157686",
+  "tags": {
+   "highway": "service",
+   "service": "parking_aisle"
+  },
+  "pts": 5,
+  "center": [
+   121.54928516,
+   38.866398200000006
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157688",
+  "tags": {
+   "highway": "path"
+  },
+  "pts": 2,
+  "center": [
+   121.5497368,
+   38.86554985
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157690",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 8,
+  "center": [
+   121.5521548,
+   38.8674123125
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157691",
+  "tags": {
+   "leisure": "pitch",
+   "sport": "basketball"
+  },
+  "pts": 5,
+  "center": [
+   121.55156554,
+   38.867488560000005
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157692",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 24,
+  "center": [
+   121.5524359125,
+   38.867149075
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157693",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 22,
+  "center": [
+   121.55150428181818,
+   38.86719079545455
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157694",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55139335999999,
+   38.86730132
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157695",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55129495999999,
+   38.86747896
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157696",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 2,
+  "center": [
+   121.55163189999999,
+   38.867858600000005
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157697",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55217717999999,
+   38.86782518
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157698",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 7,
+  "center": [
+   121.55215624285714,
+   38.86794548571429
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867157699",
+  "tags": {
+   "building": "yes",
+   "name": "44#"
+  },
+  "pts": 5,
+  "center": [
+   121.55208472,
+   38.8668633
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867162189",
+  "tags": {
+   "building": "residential"
+  },
+  "pts": 14,
+  "center": [
+   121.55145642857143,
+   38.87013372857143
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867162190",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 6,
+  "center": [
+   121.5516019,
+   38.870295866666666
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867162191",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 6,
+  "center": [
+   121.55149239999999,
+   38.870669166666666
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867162192",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55092824,
+   38.87057934
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867162194",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 4,
+  "center": [
+   121.550968025,
+   38.870511300000004
+  ]
+ },
+ {
+  "type": "way",
+  "id": "867162195",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 3,
+  "center": [
+   121.5509867,
+   38.870201533333336
+  ]
+ },
+ {
+  "type": "way",
+  "id": "884317279",
+  "tags": {
+   "footway": "sidewalk",
+   "highway": "footway"
+  },
+  "pts": 2,
+  "center": [
+   121.5514962,
+   38.8680914
+  ]
+ },
+ {
+  "type": "way",
+  "id": "884317280",
+  "tags": {
+   "footway": "sidewalk",
+   "highway": "footway"
+  },
+  "pts": 4,
+  "center": [
+   121.55135655,
+   38.86823785
+  ]
+ },
+ {
+  "type": "way",
+  "id": "884317281",
+  "tags": {
+   "footway": "sidewalk",
+   "highway": "footway"
+  },
+  "pts": 2,
+  "center": [
+   121.55125344999999,
+   38.86817675
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442086",
+  "tags": {
+   "leisure": "pitch",
+   "sport": "soccer"
+  },
+  "pts": 11,
+  "center": [
+   121.54982840909092,
+   38.869087154545454
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442087",
+  "tags": {
+   "leisure": "pitch",
+   "sport": "soccer"
+  },
+  "pts": 9,
+  "center": [
+   121.5516538888889,
+   38.8692003
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442088",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 2,
+  "center": [
+   121.55011385,
+   38.866430550000004
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442091",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 5,
+  "center": [
+   121.55129122000001,
+   38.865766099999995
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442092",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 5,
+  "center": [
+   121.55140076,
+   38.865789660000004
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442093",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 5,
+  "center": [
+   121.5514899,
+   38.86581106
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442094",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 5,
+  "center": [
+   121.55156242000001,
+   38.865848740000004
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442095",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 4,
+  "center": [
+   121.551668175,
+   38.86586815
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442096",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 4,
+  "center": [
+   121.551767875,
+   38.865892125
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442097",
+  "tags": {
+   "highway": "service",
+   "service": "parking_aisle"
+  },
+  "pts": 4,
+  "center": [
+   121.549505625,
+   38.86640115
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442098",
+  "tags": {
+   "building": "yes",
+   "building:levels": "1"
+  },
+  "pts": 5,
+  "center": [
+   121.54882862,
+   38.867159400000006
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442099",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 9,
+  "center": [
+   121.54895102222223,
+   38.86705255555555
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442100",
+  "tags": {
+   "building": "yes",
+   "building:levels": "1",
+   "layer": "1"
+  },
+  "pts": 5,
+  "center": [
+   121.54884813999999,
+   38.86704748
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442106",
+  "tags": {
+   "highway": "steps",
+   "incline": "up"
+  },
+  "pts": 2,
+  "center": [
+   121.5491021,
+   38.866964749999994
+  ]
+ },
+ {
+  "type": "way",
+  "id": "887442107",
+  "tags": {
+   "highway": "footway",
+   "incline": "up"
+  },
+  "pts": 3,
+  "center": [
+   121.54911113333333,
+   38.866848266666665
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068876",
+  "tags": {
+   "area": "yes",
+   "highway": "pedestrian"
+  },
+  "pts": 29,
+  "center": [
+   121.54922589310344,
+   38.86777941034483
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068877",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 2,
+  "center": [
+   121.549,
+   38.86768605
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068878",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 2,
+  "center": [
+   121.54941840000001,
+   38.8678984
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068879",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 2,
+  "center": [
+   121.54924260000001,
+   38.86760995
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068882",
+  "tags": {
+   "building": "yes",
+   "building:levels": "1",
+   "name": "学校浴池"
+  },
+  "pts": 5,
+  "center": [
+   121.55048176,
+   38.86916996
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068883",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 4,
+  "center": [
+   121.550902875,
+   38.8692352
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068884",
+  "tags": {
+   "highway": "steps",
+   "incline": "down"
+  },
+  "pts": 2,
+  "center": [
+   121.55144475,
+   38.86828935
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068885",
+  "tags": {
+   "highway": "footway"
+  },
+  "pts": 3,
+  "center": [
+   121.55120053333333,
+   38.868639699999996
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068888",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.55036804000001,
+   38.86876206
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068894",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 3,
+  "center": [
+   121.55232426666667,
+   38.86690413333333
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068895",
+  "tags": {
+   "building": "yes",
+   "building:levels": "7",
+   "name": "四舍"
+  },
+  "pts": 5,
+  "center": [
+   121.54931268,
+   38.86669878
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068896",
+  "tags": {
+   "building": "yes",
+   "building:levels": "4",
+   "name": "一舍"
+  },
+  "pts": 9,
+  "center": [
+   121.54955142222222,
+   38.86661604444444
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068897",
+  "tags": {
+   "area": "yes",
+   "highway": "pedestrian"
+  },
+  "pts": 16,
+  "center": [
+   121.5484644125,
+   38.86738425625
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068898",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 2,
+  "center": [
+   121.5499055,
+   38.868425349999995
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068899",
+  "tags": {
+   "amenity": "school",
+   "name": "大连电子学校"
+  },
+  "pts": 37,
+  "center": [
+   121.54810417027026,
+   38.868772378378374
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068902",
+  "tags": {
+   "building": "yes",
+   "name": "海洋大学自选超市",
+   "shop": "supermarket"
+  },
+  "pts": 5,
+  "center": [
+   121.54848476,
+   38.86677794
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068903",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 7,
+  "center": [
+   121.54880095714284,
+   38.86840527142857
+  ]
+ },
+ {
+  "type": "way",
+  "id": "894068904",
+  "tags": {
+   "building": "yes"
+  },
+  "pts": 5,
+  "center": [
+   121.54898462000001,
+   38.865829080000005
+  ]
+ },
+ {
+  "type": "way",
+  "id": "910321651",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 4,
+  "center": [
+   121.5475836,
+   38.868192675
+  ]
+ },
+ {
+  "type": "way",
+  "id": "988493690",
+  "tags": {
+   "amenity": "driving_school",
+   "building": "yes",
+   "name": "永达驾校"
+  },
+  "pts": 5,
+  "center": [
+   121.55287433999999,
+   38.86722448
+  ]
+ },
+ {
+  "type": "way",
+  "id": "1116140418",
+  "tags": {
+   "highway": "residential",
+   "lanes": "2",
+   "name": "黑石礁街",
+   "name:en": "Heishijiao Street",
+   "name:zh": "黑石礁街",
+   "oneway": "no"
+  },
+  "pts": 4,
+  "center": [
+   121.552582975,
+   38.869283375
+  ]
+ },
+ {
+  "type": "way",
+  "id": "1116140420",
+  "tags": {
+   "highway": "service"
+  },
+  "pts": 2,
+  "center": [
+   121.55479365,
+   38.869711699999996
+  ]
+ },
+ {
+  "type": "node",
+  "id": "8292906186",
+  "tags": {
+   "amenity": "restaurant",
+   "name": "南海酒楼"
+  },
+  "xy": [
+   121.5479745,
+   38.8662895
+  ]
+ },
+ {
+  "type": "node",
+  "id": "8292906204",
+  "tags": {
+   "name": "长疆石",
+   "place": "locality"
+  },
+  "xy": [
+   121.5542041,
+   38.8661652
+  ]
+ },
+ {
+  "type": "node",
+  "id": "10208547763",
+  "tags": {
+   "bus": "yes",
+   "highway": "bus_stop",
+   "name": "大连海洋大学",
+   "public_transport": "platform"
+  },
+  "xy": [
+   121.5528171,
+   38.8692617
+  ]
+ },
+ {
+  "type": "node",
+  "id": "10208547769",
+  "tags": {
+   "bus": "yes",
+   "highway": "bus_stop",
+   "name": "大连海洋大学",
+   "public_transport": "platform"
+  },
+  "xy": [
+   121.5521874,
+   38.8694998
+  ]
+ },
+ {
+  "type": "node",
+  "id": "10208547770",
+  "tags": {
+   "bus": "yes",
+   "highway": "bus_stop",
+   "name": "大连海洋大学",
+   "public_transport": "platform"
+  },
+  "xy": [
+   121.5523379,
+   38.8695775
+  ]
+ }
+]

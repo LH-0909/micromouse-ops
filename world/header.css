@@ -1,0 +1,24 @@
+header.masthead{box-sizing:border-box;display:flex;height:64px;align-items:center;justify-content:space-between;width:100%;position:relative;z-index:10;margin:0;padding:0 26px;background:var(--mg-pane);border-bottom:1px solid var(--mg-edge);box-shadow:inset 0 1px #ffffff1a,0 3px 15px #0d0b0814;color:var(--mg-text);font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+header.masthead a{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none;line-height:1.2;white-space:nowrap;transition:color .15s}
+.masthead .mm-brand svg{color:var(--mg-flame)}
+.masthead .mm-brand b{font:bold italic 20px "Arial Black",Arial,sans-serif;letter-spacing:-.6px}
+.masthead .mm-brand span{margin-left:7px;padding-left:16px;border-left:1px solid var(--mg-edge);font-size:15px;font-weight:600;letter-spacing:1px}
+header.masthead nav{margin:0;position:absolute;top:0;left:50%;transform:translateX(-50%);height:100%;display:flex;gap:26px;align-items:stretch}
+.masthead :is(nav,.mm-back) svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+header.masthead nav a{padding:2px 10px 0;font-size:14px;color:var(--mg-muted);font-weight:600;border-bottom:2px solid transparent}
+header.masthead .mm-back{font-size:13px;color:#d4d1cd;gap:5px}
+header.masthead nav a[aria-current]{color:var(--mg-flame);border-color:var(--mg-flame);background:linear-gradient(transparent 35%,#e2652c13)}
+header.masthead a:hover{color:#ff9d68}
+@media(max-width:1000px){.masthead .mm-brand span{display:none}}
+@media(max-width:720px){
+  header.masthead{height:54px;padding:0 14px}
+  .masthead .mm-brand svg{width:29px}
+  header.masthead nav{gap:12px}
+  header.masthead nav a{font-size:13px;gap:5px;padding:2px 3px 0}
+  .masthead .mm-brand b,.masthead .mm-back span{display:none}
+  header.masthead .mm-back{border:1px solid #3b3834;border-radius:6px;padding:5px}
+}
+@media(max-width:360px){.masthead nav a svg{display:none}}
+html.in-workbench main{height:100dvh}
+@media(max-width:720px){html.in-workbench main:has(#setup:not([hidden])){height:auto}}
+@media(max-width:720px) and (max-height:560px){html.in-workbench main:has(#setup[hidden]){height:auto}}

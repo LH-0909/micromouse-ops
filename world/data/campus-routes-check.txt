@@ -1,0 +1,24 @@
+distance 大连海洋大学文夫图书馆 -> 第一教学楼: found=True dist=319m sec=141s expanded=22 pts=16
+distance 大连海洋大学文夫图书馆 -> 大连海洋大学实验楼: found=True dist=342m sec=74s expanded=37 pts=23
+distance 大连海洋大学文夫图书馆 -> 大连海洋大学行政楼: found=True dist=589m sec=265s expanded=154 pts=39
+distance 大连海洋大学文夫图书馆 -> 学生食堂: found=True dist=380m sec=83s expanded=63 pts=23
+distance 大连海洋大学文夫图书馆 -> 海洋大学运动场: found=True dist=561m sec=208s expanded=97 pts=19
+distance 大连海洋大学文夫图书馆 -> 创新创业学院: found=True dist=423m sec=103s expanded=84 pts=18
+distance 大连海洋大学文夫图书馆 -> 海养楼: found=True dist=260m sec=119s expanded=21 pts=18
+distance 大连海洋大学文夫图书馆 -> 国际教育学院: found=True dist=146m sec=35s expanded=12 pts=11
+distance 大连海洋大学文夫图书馆 -> 大连海洋大学公交站: found=True dist=628m sec=115s expanded=81 pts=21
+distance 大连海洋大学文夫图书馆 -> 学校浴池: found=True dist=516m sec=107s expanded=93 pts=17
+distance 大连海洋大学文夫图书馆 -> 三舍: found=True dist=125m sec=30s expanded=5 pts=5
+time 大连海洋大学文夫图书馆 -> 第一教学楼: found=True dist=374m sec=97s expanded=92 pts=16
+time 大连海洋大学文夫图书馆 -> 大连海洋大学实验楼: found=True dist=342m sec=74s expanded=50 pts=23
+time 大连海洋大学文夫图书馆 -> 大连海洋大学行政楼: found=True dist=617m sec=112s expanded=115 pts=32
+time 大连海洋大学文夫图书馆 -> 学生食堂: found=True dist=380m sec=83s expanded=66 pts=23
+time 大连海洋大学文夫图书馆 -> 海洋大学运动场: found=True dist=561m sec=208s expanded=330 pts=19
+time 大连海洋大学文夫图书馆 -> 创新创业学院: found=True dist=423m sec=103s expanded=100 pts=18
+time 大连海洋大学文夫图书馆 -> 海养楼: found=True dist=397m sec=90s expanded=72 pts=17
+time 大连海洋大学文夫图书馆 -> 国际教育学院: found=True dist=146m sec=35s expanded=13 pts=11
+time 大连海洋大学文夫图书馆 -> 大连海洋大学公交站: found=True dist=631m sec=112s expanded=71 pts=23
+time 大连海洋大学文夫图书馆 -> 学校浴池: found=True dist=516m sec=107s expanded=92 pts=17
+time 大连海洋大学文夫图书馆 -> 三舍: found=True dist=125m sec=30s expanded=6 pts=5
+compare distance: bfs found=True cost=693.431 obj=edge-count | dfs found=True cost=882.994 obj=feasible | dijkstra found=True cost=589.075 obj=distance | astar found=True cost=589.075 obj=distance
+compare time: bfs found=True cost=134.688 obj=edge-count | dfs found=True cost=175.87800000000001 obj=feasible | dijkstra found=True cost=112.142 obj=time | astar found=True cost=112.142 obj=time

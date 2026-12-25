@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><script src="../assets/site-mode.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ee">
+  <title>高德地图 · 迷宫鼠实验平台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23d4521c' d='M5 53 30 8h12L17 53zm20 0 22-39h12L37 53z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../glass.css">
+  <link rel="stylesheet" href="amap.css?v=glass1">
+  <link rel="stylesheet" href="./header.css?v=glass1">
+  <script type="module" src="./header.js?v=amap-1216"></script>
+  <link rel="stylesheet" href="geo-tools.css">
+  <link rel="stylesheet" href="traffic-detail.css">
+  <link rel="stylesheet" href="../studio/studio.css">
+  <script type="module" src="amap.js?v=studio1"></script>
+</head>
+<body>
+<header class="masthead" data-active="amap"></header>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="18" r="3"/><path d="M8 6h9a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h9"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="16" rx="3"/><path d="M5 7h14M5 13h14M8 16h1m6 0h1M8 19l-2 3m10-3 2 3"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="m3 11 2-5q.5-1 2-1h10q1.5 0 2 1l2 5v7H3zM3 11h18M6 14h2m8 0h2M5 18v2m14-2v2M2 9h2m16 0h2"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 4-7h7l-4 7H5m7 0L8 6M6 6h4m9 10L15 4h4"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 2-4 4-1 4 4 3 1m-7-5-2 7 5 3 1 4m-6-7-2 4-4 2"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m4-4-4 4-4-4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1v3m10 8h-2M12 20v3M1 12h3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 7 3 5-3v15l-5 3-7-3-6 3zM9 3v15m7-12v15"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 1.5 7"/></symbol>
+</svg>
+<div id="atlas-bar">
+  <nav aria-label="场景工作区" id="atlas-modes">
+    <button data-atlas="editor"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 12h18M12 3v18"/></svg>二维网格</button>
+    <button data-atlas="studio"><svg viewBox="0 0 24 24"><path d="M12 2 2 7.5V17l10 5 10-5V7.5zM2 7.5l10 5 10-5M12 12.5V22"/></svg>3D 环境建模</button>
+    <button data-atlas="cruise"><svg viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2-8zM11 13 21 3"/></svg>3D 巡航</button>
+    <button data-atlas="world" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>高德地图</button>
+  </nav>
+  <div id="atlas-context"><span id="atlas-source">地图服务</span><span id="atlas-info">高德 JS API</span></div>
+</div>
+<div id="atlas-error" role="alert" hidden></div>
+<div id="studio" hidden></div>
+<main id="roads">
+  <aside id="planner">
+    <div class="panel">
+      <div class="heading"><h2><svg><use href="#i-route"/></svg>路线规划</h2><span id="status">未连接</span></div>
+      <label class="caption" for="scene">区域 / 情景</label>
+      <select id="scene">
+        <option value="dlou" selected>大连海洋大学 · 黑石礁校区</option>
+        <option value="sh">上海 · 陆家嘴通勤</option>
+        <option value="bj">北京 · 国贸出行</option>
+        <option value="sz">深圳 · 福田周游</option>
+        <option value="cq">重庆 · 南山盘山路</option>
+      </select>
+      <div class="points">
+        <div>
+          <button id="start" aria-pressed="false" disabled><i>起</i><span></span><svg><use href="#i-target"/></svg></button>
+          <button id="end" aria-pressed="false" disabled><i>终</i><span></span><svg><use href="#i-target"/></svg></button>
+        </div>
+        <button id="swap" aria-label="交换起终点" title="交换起终点"><svg><use href="#i-swap"/></svg></button>
+      </div>
+      <div id="waypoint-list"></div>
+      <div id="to-model">
+        <button id="add-waypoint" disabled aria-pressed="false">＋ 途经点</button>
+        <button id="build-here"><svg><use href="#i-layers"/></svg><span>用预设点建模</span> ↗</button>
+      </div>
+      <button id="map-anchor" hidden>将当前 3D 模型放到地图中心 ↗</button>
+      <div id="point-hint" class="hint">载入地图后，点击起点或终点即可在地图上选点。</div>
+      <div class="place-search">
+        <input id="search-keyword" type="search" placeholder="搜索高德地点、道路或地标" aria-label="搜索高德地点">
+        <button id="search-btn" disabled type="button" title="使用高德地点搜索">搜索</button>
+        <div id="nearby" hidden><span>沿途 1 km</span><button>停车场</button><button>充电站</button><button>公交站</button></div>
+        <div id="search-results" role="list" hidden></div>
+      </div>
+      <div class="modes" role="group" aria-label="出行方式">
+        <button data-mode="Driving" aria-pressed="true"><svg><use href="#i-car"/></svg>驾车</button>
+        <button data-mode="Riding" aria-pressed="false"><svg><use href="#i-bike"/></svg>骑行</button>
+        <button data-mode="Walking" aria-pressed="false"><svg><use href="#i-walk"/></svg>步行</button>
+        <button data-mode="Transfer" aria-pressed="false"><svg><use href="#i-bus"/></svg>公交地铁</button>
+      </div>
+      <div id="transit-options" hidden>
+        <label>乘车城市<input id="transit-city" maxlength="24" placeholder="大连"></label>
+        <label>换乘策略<select id="transit-policy">
+          <option value="0">时间最短</option><option value="1">票价最低</option><option value="2">少换乘</option><option value="3">少步行</option><option value="5">不乘地铁</option>
+        </select></label>
+      </div>
+      <div id="drive-options">
+        <label class="preference">驾车策略
+          <select id="policy"><option value="4">躲避拥堵（实时路况）</option><option value="0">速度优先</option><option value="3">不走高速</option><option value="1">少收费</option></select>
+        </label>
+        <label class="refresh" title="每次重算会调用路线规划服务。切到后台或播放时跳过本轮。"><input type="checkbox" id="auto" disabled>每 3 分钟重算 <span>消耗算路配额</span></label>
+      </div>
+      <div class="engine-box">
+        <label>路线引擎
+          <select id="engine">
+            <option value="amap">高德实时路线（高德算路）</option>
+            <option value="maze">迷宫鼠算法（校园真实路网）</option>
+          </select>
+        </label>
+        <div id="maze-options" hidden>
+          <div class="engine-row">
+            <label>迷宫鼠算法
+              <select id="maze-algo">
+                <option value="astar">A* 欧几里得</option><option value="manhattan">A* 曼哈顿</option><option value="cost">代价 A*</option><option value="jump">Jump A* 走廊</option><option value="jps">JPS 路网适配</option><option value="theta">Theta* 路网适配</option>
+                <option value="dijkstra">Dijkstra（一致代价）</option>
+                <option value="bfs">BFS（最少道路数）</option>
+                <option value="dfs">DFS（可行路径）</option>
+              </select>
+            </label>
+            <label>优化目标
+              <select id="maze-metric">
+                <option value="distance">最短距离</option>
+                <option value="time">最短时间</option>
+              </select>
+            </label>
+          </div>
+          <div class="engine-row">
+            <button id="maze-compare" type="button">九算法对比</button>
+            <button id="maze-block" type="button" title="封闭前方道路并用迷宫鼠算法重新规划">封路改道</button>
+            <button id="maze-clear" type="button">清除封路</button>
+          </div>
+          <div class="engine-row"><button id="sync-flow">同步路况并算路</button><button id="reset-flow" disabled>还原静态车速</button></div>
+          <div id="flow-note" role="status">静态车速 · 尚未同步路况</div>
+          <p class="hint">路况图层仅供查看。同步会请求一次高德驾车路线，按返回的分段路况估算通行时间。<a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors · ODbL</a></p>
+        </div>
+        <div id="actions" hidden>
+          <div class="engine-row"><button id="run-one">搜索推演</button><button id="run-race">四算法同图</button></div>
+          <div class="engine-row export-row"><button id="export-nine">九算法 CSV</button></div>
+        </div>
+        <div id="maze-results" hidden></div>
+      </div>
+      <button class="action" id="plan" disabled>规划路线<svg><use href="#i-route"/></svg></button>
+      <p id="feedback" role="status">请先连接高德地图。</p>
+    </div>
+    <section class="panel" id="results" hidden>
+      <div class="heading"><h3>路线详情</h3><time id="planned"></time></div>
+      <div id="choices" role="group" aria-label="切换可选路线"></div>
+      <div class="metrics"><strong id="duration"></strong><span id="distance"></span></div>
+      <div id="ground-summary"></div>
+      <div id="transit-summary" hidden></div>
+      <button id="route-to-studio">用沿线地点与路线建模 ↗</button>
+      <div class="playbar"><button id="play">播放轨迹</button><button id="reset" class="plain" title="重置行程" aria-label="重置行程">重置</button><button id="reroute" class="plain" title="从当前回放位置按高德实时路线重新规划">当前位置改道</button><input id="progress" aria-label="轨迹进度" type="range" min="0" max="1000" value="0"><select id="speed" aria-label="回放速度"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+      <div class="hint">压缩时间模拟回放，仅供演示。点击路段可定位。</div>
+      <ol id="steps"></ol>
+    </section>
+    <footer>
+      <div><span>本页初始化 <b id="init-count">0</b></span><span>算路请求 <b id="search-count">0</b></span></div>
+      <p>仅统计本页发起的次数。配额与计费请以<a href="https://console.amap.com/" rel="noopener noreferrer" target="_blank">高德控制台 ↗</a>为准。</p>
+
+      <a id="road-lab-link" href="road-lab.html" target="_blank" rel="noopener">校园道路实验室 · 离线求解 ↗</a>
+      <button id="disconnect" hidden>断开并清空本页配置</button>
+    </footer>
+  </aside>
+  <section id="stage" aria-label="高德三维地图">
+    <div id="map"></div>
+    <div id="setup">
+      <canvas id="blueprint" aria-hidden="true"></canvas>
+      <form id="credentials" autocomplete="off">
+        <div class="heading">
+          <div class="eyebrow"><svg><use href="#i-layers"/></svg><span id="version">JS API 2.0</span></div>
+          <label class="proxy" title="改用 2.1Beta 地形引擎，适合重庆等山地。切换版本需刷新。"><input type="checkbox" id="terrain">地形实验</label>
+        </div>
+        <h1>连接高德地图</h1>
+        <p id="intro">在卫星影像与三维楼块上对比校园算法，按高德分段路况重算。地图加载及算路使用你的配额。</p>
+        <label>Web 端（JS API）Key
+          <input id="key" type="password" required maxlength="128" autocomplete="off" placeholder="输入高德开放平台 Key">
+        </label>
+        <div class="config-row">
+          <label for="secret" id="config-label">安全密钥</label>
+          <label class="proxy"><input type="checkbox" id="proxy">使用自建代理</label>
+        </div>
+        <input id="secret" type="password" required maxlength="128" autocomplete="off" placeholder="securityJsCode">
+        <p id="config-note">凭据仅在本页使用。无需密钥也可使用本地三维建模与巡航。</p>
+        <button class="action" type="submit" id="connect">载入地图<svg><use href="#i-out"/></svg></button>
+        <p role="alert" id="failure" hidden></p>
+        <div class="references">
+          <a href="https://lbs.amap.com/api/javascript-api-v2/prerequisites" rel="noopener noreferrer" target="_blank">申请 Key <svg><use href="#i-out"/></svg></a>
+          <a href="https://lbs.amap.com/api/javascript-api-v2/guide/abc/jscode" rel="noopener noreferrer" target="_blank">配置说明 <svg><use href="#i-out"/></svg></a>
+          <a href="https://lbs.amap.com/upgrade" rel="noopener noreferrer" target="_blank">查看配额 <svg><use href="#i-out"/></svg></a>
+        </div>
+      </form>
+    </div>
+    <canvas id="search-layer" aria-hidden="true"></canvas>
+    <div id="map-tools" hidden>
+      <div id="geo-tools"></div>
+      <div id="map-replay" hidden>
+        <div id="map-counts"></div>
+        <div class="scrub"><button id="map-pause">暂停</button><button id="map-step">单步</button><input id="map-range" type="range" min="1" value="1" aria-label="节点扩展进度"><button id="map-stop">退出推演</button></div>
+      </div>
+      <div class="layers" role="group" aria-label="地图图层">
+        <button id="building" aria-pressed="true"><svg><use href="#i-layers"/></svg>三维楼块</button>
+        <button id="satellite" aria-pressed="false"><svg><use href="#i-map"/></svg>卫星影像</button>
+        <button id="night" aria-pressed="false" title="切换高德标准与深色地图">深色</button>
+        <button id="traffic" aria-pressed="false" title="叠加实时路况，每 3 分钟刷新">实时路况</button>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div class="view">
+        <button id="plus" title="放大" aria-label="放大">＋</button><button id="minus" title="缩小" aria-label="缩小">−</button>
+        <button id="pitch" title="切换俯视与倾斜视角">俯视</button>
+        <button id="chase" aria-pressed="false" title="播放时跟随当前位置">跟随</button>
+        <button id="fit" title="查看完整路线" aria-label="查看完整路线"><svg><use href="#i-target"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

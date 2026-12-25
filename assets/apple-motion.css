@@ -1,0 +1,10 @@
+/* Apple-like motion layer: restrained, short, and compositional. */
+:root{--apple-ease:cubic-bezier(.22,.61,.36,1);--apple-duration:.38s}
+*,*:before,*:after{transition-timing-function:var(--apple-ease)!important}
+.topbar{transition:height .42s var(--apple-ease),background-color .42s var(--apple-ease),box-shadow .42s var(--apple-ease)!important}.topbar.solid{background:rgba(255,255,255,.94)!important;box-shadow:0 1px 0 rgba(0,0,0,.08)!important}
+.hero-content{animation:apple-fade-up .8s var(--apple-ease) both}.hero-map{animation:apple-hero-map 1.1s var(--apple-ease) both}.hero-grid{animation:apple-grid-in 1s var(--apple-ease) both}
+.operation-card,.feature-detail,.system-preview,.telemetry-board{transition:transform .4s var(--apple-ease),box-shadow .4s var(--apple-ease),border-color .4s var(--apple-ease)!important}.operation-card:hover{transform:translateY(-6px) scale(1.006)!important}.feature-item{transition:background-color .3s var(--apple-ease),color .3s var(--apple-ease),transform .3s var(--apple-ease)!important}.feature-item:hover{transform:translateY(-2px)}
+.primary,.secondary,.outline-button,.text-button{transition:transform .25s var(--apple-ease),background-color .25s var(--apple-ease),color .25s var(--apple-ease),border-color .25s var(--apple-ease)!important}.primary:active,.secondary:active,.outline-button:active{transform:scale(.97)!important}
+.workbench-dialog[open],.demo-dialog[open]{animation:apple-modal-in .4s var(--apple-ease) both}.workbench-dialog::backdrop,.demo-dialog::backdrop{background:rgba(0,0,0,.28);backdrop-filter:blur(12px)}
+@keyframes apple-fade-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}@keyframes apple-hero-map{from{opacity:0;transform:scale(1.035)}to{opacity:.88;transform:scale(1)}}@keyframes apple-grid-in{from{opacity:0}to{opacity:.16}}@keyframes apple-modal-in{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.hero-content,.hero-map,.hero-grid,.workbench-dialog[open],.demo-dialog[open]{animation:none!important}}

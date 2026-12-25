@@ -1,0 +1,20 @@
+#replay{width:100%;justify-content:space-between;color:#4dffba;background:#092820;border:1px solid #1d6851;margin:12px 0 0;height:36px;font-size:14px}
+#replay span{font-size:11px;color:#a3c8b9}
+#map:not([data-mode=driver]) #cab,#map[data-mode=driver] .map-foot{display:none}
+#simulation,#compare{background:#061411;color:white;border:1px solid #29684e;width:min(660px,95vw);padding:16px;max-height:95dvh}
+#simulation{width:min(1400px,97vw)}
+#simulation::backdrop{background:#000a}
+#boards{display:grid;gap:6px;margin:12px 0;height:65dvh;grid-template-rows:1fr}
+#boards.multi{grid-template:repeat(2,1fr)/repeat(2,1fr)}
+#boards section{position:relative;min-width:0;min-height:0;overflow:hidden}
+#boards canvas{position:absolute;width:100%;height:100%}
+#boards b,#boards small{position:absolute;background:#03110cea;padding:7px 12px;left:0;top:0;font-size:14px}
+#boards small{inset:auto 0 0 auto}
+.track{gap:10px}.track input{flex:1;min-width:20px;accent-color:#23ffad}.track select{width:74px}
+#simNote{font-size:12px;color:#b2cbc1;margin-top:10px}
+#choicesLocal span{font:13px Consolas,monospace;text-align:right}
+#pythonLab{margin-top:8px}
+@media(max-width:650px){#simulation{padding:7px}.track{gap:4px}.track button,.track select{padding:5px;font-size:12px}.track select{width:42px}.track output,#boards b,#boards small,#choicesLocal span{font-size:10px}#boards b,#boards small{padding:5px}#boards{height:60dvh}#simulation h2{font-size:14px}#choicesLocal button{font-size:11px;gap:6px}}
+#map:has(#scenePhoto:not([hidden])) #turn,#map:has(#street:not([hidden])) #turn{z-index:6;top:58px;pointer-events:none}
+#streetStatus{font-size:12px}
+@media(min-width:821px) and (max-height:760px){#panel #replay{margin-top:5px;height:31px}}

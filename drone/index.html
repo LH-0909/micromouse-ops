@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><script src="../assets/site-mode.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ee">
+  <title>无人机巡检 · MICROMOUSE</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23d4521c' d='M5 53 30 8h12L17 53zm20 0 22-39h12L37 53z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../glass.css">
+  <link rel="stylesheet" href="drone.css">
+  <link rel="stylesheet" href="editor.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top glass">
+    <a class="brand" href="../" aria-label="返回迷宫鼠实验平台">
+      <svg viewBox="0 0 64 55" aria-hidden="true"><path d="M2 49 27 5h12L14 49zm22 0L47 9h12L36 49z"/></svg>MICROMOUSE
+    </a>
+    <h1>无人机巡检</h1>
+    <nav aria-label="巡检工作区">
+      <button id="dashboard" aria-current="page"><i data-icon="grid"></i>巡检总览</button>
+      <button id="planning"><i data-icon="route"></i>航线规划</button>
+      <button id="records"><i data-icon="log"></i>巡检记录</button>
+    </nav>
+    <div class="top-actions">
+      <button id="link" aria-haspopup="dialog"><i class="dot"></i><span id="source">本地仿真</span><i data-icon="down"></i></button>
+      <span class="divider"></span><time id="clock"></time>
+      <button id="full" aria-label="切换全屏" title="切换全屏"><i data-icon="full"></i></button>
+    </div>
+  </header>
+  <main>
+    <section class="viewport" aria-label="滨海校区三维巡检场景">
+      <canvas id="view" tabindex="0" aria-label="三维仿真园区，可拖动旋转，滚轮或双指缩放"></canvas>
+      <div class="shade"></div>
+      <div id="markers"></div>
+      <div id="tracker" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M12 2 3 22l9-5 9 5Z"/></svg></div>
+      <div class="views glass" aria-label="相机视角">
+        <button data-view="follow" aria-pressed="true"><i data-icon="drone"></i>跟随</button>
+        <button data-view="overview" aria-pressed="false"><i data-icon="box"></i>全景</button>
+        <button data-view="top" aria-pressed="false"><i data-icon="map"></i>俯视</button>
+      </div>
+      <div class="tools">
+        <button class="compass glass" id="north" title="复位视角" aria-label="复位视角">
+          <span id="dial"><b>N</b><svg viewBox="0 0 24 28"><path d="M12 0 2 26 12 21Z" fill="currentColor"/><path d="M12 0 22 26 12 21Z" fill="white"/></svg></span>
+        </button>
+        <div class="rail glass">
+          <button id="closer" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+          <button id="farther" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
+          <button id="locate" title="定位飞行器" aria-label="定位飞行器"><i data-icon="aim"></i></button>
+        </div>
+        <div class="rail glass">
+          <button id="light" title="切换日间光照" aria-label="切换日间光照" aria-pressed="false"><i data-icon="sun"></i></button>
+          <button id="layers" title="航线与标注" aria-label="航线与标注" aria-pressed="true"><i data-icon="layers"></i></button>
+          <button id="camera" title="保存场景截图" aria-label="保存场景截图"><i data-icon="camera"></i></button>
+        </div>
+      </div>
+      <div class="hint" id="gesture"><i data-icon="mouse"></i>拖动旋转<span></span>滚轮缩放</div>
+      <div id="toast" role="status" hidden></div>
+      <div id="loading"><i></i><span>正在加载三维园区…</span></div>
+    </section>
+
+    <aside class="mission glass">
+      <div class="heading">
+        <div class="kicker"><i></i>MISSION &nbsp;/&nbsp; 01</div>
+        <span id="flight-state" class="badge">待命</span>
+      </div>
+      <h2 id="route-name">滨海校区巡检</h2>
+      <p class="location"><i data-icon="pin"></i>1.2 × 0.8 km　·　<span id="algorithm-label"></span></p>
+      <button id="map-view" title="展开校区地图，编辑起点、终点与航线" aria-label="编辑校区航线">
+        <canvas id="map" width="680" height="324"></canvas>
+        <span class="expand-map"><i data-icon="expand"></i></span>
+      </button>
+      <div class="metrics" id="metrics">
+        <div><span>规划航程</span><strong id="length">—</strong> <small id="length-unit">m</small></div>
+        <div><span>预计用时</span><strong id="eta">—</strong></div>
+        <div><span id="mission-metric">巡检点</span><strong id="count">0</strong> <small id="stop-total">/ 3</small></div>
+      </div>
+      <form id="cruise" aria-label="巡航高度设置" novalidate>
+        <div class="cruise-head">
+          <label for="cruise-input">巡航高度</label>
+          <span id="avoidance-type" class="avoidance">自动避障</span>
+          <label class="cruise-number"><input type="number" aria-label="巡航高度（米）" id="cruise-input" min="10" max="120" step="1" inputmode="numeric" required value="25">m</label>
+          <button type="submit" id="cruise-apply" disabled>应用</button>
+        </div>
+        <div class="cruise-range">
+          <input type="range" id="cruise-slider" title="按建筑高度与净空自动选择侧绕或爬升" aria-label="设置巡航参考高度" min="10" max="120" step="1" value="25">
+          <span id="cruise-limits">10–120 m</span>
+        </div>
+        <p id="cruise-error" role="status" hidden></p>
+      </form>
+      <section class="stops">
+        <div class="section-title">
+          <div class="route-tabs"><h3>巡检航线</h3><button id="profile-toggle" aria-controls="profile" aria-pressed="false">航高剖面</button></div>
+          <button id="edit"><i data-icon="configure"></i>编辑起终点</button></div>
+        <div id="endpoints"></div>
+        <ol id="targets"></ol>
+        <section id="profile" hidden>
+          <div class="profile-legend"><b id="minimum-gap"></b><span>航线</span><span>障碍</span></div>
+          <canvas id="profile-chart" role="img" aria-label="沿当前航线的飞行高度、障碍物高度与无人机进度"></canvas>
+        </section>
+      </section>
+      <section id="feed" hidden>
+        <h3>飞控遥测</h3><p id="signal"></p>
+        <dl><dt>电池余量</dt><dd id="battery">—</dd><dt>东向位置</dt><dd id="east">—</dd><dt>北向位置</dt><dd id="northing">—</dd></dl>
+        <p>遥测坐标原点对齐屋顶起降坪。仅接收仿真数据，当前本地任务已保留。</p>
+      </section>
+      <div class="controls">
+        <button class="primary" id="play" disabled><i data-icon="play"></i><span>开始巡检</span></button>
+        <button id="reset" title="重置任务与障碍" aria-label="重置任务与障碍"><i data-icon="reset"></i></button>
+        <button id="local" hidden>返回本地仿真</button>
+      </div>
+    </aside>
+
+    <section class="instruments glass" aria-label="实时飞行数据">
+      <div class="telemetry">
+        <div><span><i data-icon="alt"></i><b id="height-label">飞行高度</b><b id="height-goal"></b></span><strong id="height">—</strong> <small>m</small></div>
+        <div><span><i data-icon="speed"></i>飞行速度</span><strong id="velocity">—</strong> <small>m/s</small></div>
+        <div><span><i data-icon="vertical"></i>垂直速度</span><strong id="vertical">—</strong> <small>m/s</small></div>
+        <div><span><i data-icon="heading"></i>航向角</span><strong id="course">—</strong> <small>°</small></div>
+        <div><span><i data-icon="time"></i><b id="time-label">任务用时</b></span><strong id="elapsed">00:00</strong></div>
+      </div>
+      <div class="timeline">
+        <span class="status"><i class="dot"></i><span id="phase" role="status">规划中</span></span>
+        <progress id="progress" value="0" max="100" aria-label="巡检进度"></progress>
+        <b id="percent">0%</b>
+        <select id="speed" aria-label="仿真倍速">
+          <option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option><option value="32">32×</option>
+        </select>
+        <button id="obstacle" title="在剩余航线上加入临时障碍并重规划"><i data-icon="block"></i>添加障碍</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="settings" aria-labelledby="plan-title">
+    <header class="heading"><h2 id="plan-title"><i data-icon="route"></i>航线规划</h2>
+      <div class="presets" aria-label="航线预设">
+        <button data-preset="campus">全域巡检</button><button data-preset="core">核心校区</button><button data-preset="avoidance">低空避障</button><button data-preset="direct">起终点直达</button>
+      </div>
+      <button data-close aria-label="关闭航线规划"><i data-icon="close"></i></button>
+    </header>
+    <div class="editor-body">
+      <section class="plot">
+        <div class="pick-tools" aria-label="地图选点方式">
+          <button data-pick="start"><b>S</b>设起点</button>
+          <button data-pick="stop"><i data-icon="plus"></i>巡检点</button>
+          <button data-pick="end"><b>E</b>设终点</button>
+        </div>
+        <div class="large-map">
+          <canvas id="route-map" tabindex="0" aria-label="在校区地图上点选起点、终点或巡检点，也可以使用旁边的坐标输入框"></canvas>
+          <div class="rail glass">
+            <button id="map-in" aria-label="放大地图"><i data-icon="plus"></i></button>
+            <button id="map-out" aria-label="缩小地图"><i data-icon="minus"></i></button>
+            <button id="map-fit" aria-label="显示完整校区"><i data-icon="expand"></i></button>
+          </div>
+        </div>
+        <div class="plot-foot"><span id="pick-message" aria-live="polite"></span><label class="raw"><input type="checkbox" id="raw-route">搜索原线</label></div>
+        <section class="compare-sheet" id="comparison" hidden>
+          <div class="section-title"><h3>九种算法对比</h3><button id="return-map">返回地图</button></div>
+          <p>选中一行预览航线。原线为搜索结果，飞行航程为简化后长度。通视航段简化后可能重合。</p>
+          <div class="comparison-row"><b>搜索策略</b><b>原线长度</b><b class="detail">飞行航程</b><b class="detail">最小净空</b><b>扩展节点</b><b>耗时</b></div>
+          <div id="compare-list"></div>
+        </section>
+      </section>
+      <section class="parameters">
+        <div class="parameter-scroll">
+          <div class="section-title"><h3>起点与终点</h3><button id="swap">交换起终点 ⇅</button></div>
+          <div class="endpoint-row">
+            <label><b>S</b>起点<select id="start" aria-label="选择起点"></select></label>
+            <label><b>E</b>终点<select id="end" aria-label="选择终点"></select></label>
+          </div>
+          <div class="coord-group">
+            <div class="point-tabs"><button data-coord="start">起点坐标</button><button data-coord="end">终点坐标</button><small>单位 m</small></div>
+            <div class="xyz">
+              <label>东向 X<input type="number" min="-600" max="600" id="coord-x"></label>
+              <label>南向 Z<input type="number" min="-400" max="400" id="coord-z"></label>
+              <label>高度 Y<input type="number" min="2" max="120" id="coord-y"></label>
+            </div>
+          </div>
+          <div class="section-title"><h3>途经巡检点 <small id="via-count"></small></h3><button id="clear-via">全部移除</button></div>
+          <div id="via-list"></div>
+          <select id="add-via" aria-label="添加途经巡检点"></select>
+          <div class="section-title"><h3>搜索算法</h3><button id="compare"><i data-icon="layers"></i>九算法对比</button></div>
+          <select id="algorithm" aria-label="搜索算法"></select>
+          <p id="strategy"></p>
+          <div class="flight-config">
+            <div class="height-picker">
+              <div><label for="altitude">巡航高度</label><span class="avoidance">自动避障</span>
+                <label class="cruise-number"><input type="number" aria-label="规划巡航高度（米）" id="altitude-value" min="10" max="120" step="1" inputmode="numeric" value="25">m</label>
+              </div>
+              <input id="altitude" type="range" aria-label="规划巡航参考高度" min="10" max="120" step="1" value="25">
+            </div>
+            <label>障碍净空<select id="clearance"><option value="2">2 m</option><option value="4">4 m</option><option value="6">6 m</option></select></label>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer class="editor-foot">
+      <div id="plan-summary" aria-live="polite"><b id="preview-length"></b><span id="expanded"></span><span id="plan-ms"></span></div>
+      <button class="primary" id="plan" disabled><i data-icon="check"></i>应用航线</button>
+    </footer>
+  </dialog>
+  <dialog id="history" aria-labelledby="history-title">
+    <div class="heading"><div class="kicker"><i></i>INSPECTION LOG</div><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+    <h2 id="history-title">巡检记录</h2>
+    <p>本次会话的规划、采样与遥测事件。可导出 JSON 任务文件。</p>
+    <div id="log" aria-live="polite"></div>
+    <button id="export" class="primary"><i data-icon="download"></i>导出任务记录</button>
+  </dialog>
+  <dialog id="connection" aria-labelledby="connection-title">
+    <div class="heading"><div class="kicker"><i></i>SIMULATION LINK</div><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+    <h2 id="connection-title">仿真数据源</h2>
+    <p>此页仅读取位置、姿态和电量，连接后暂停本地任务。可将当前航点和临时障碍带入设备台重新规划。</p>
+    <button id="to-devices">发送到设备台 ↗</button>
+    <label>本机遥测桥地址<input type="url" id="bridge" value="http://127.0.0.1:8766" spellcheck="false"></label>
+    <p id="bridge-status" role="status">当前使用浏览器本地仿真</p>
+    <details><summary>如何启动遥测桥</summary>
+      <p>在项目目录安装依赖后，按仿真器的 UDP 输出端口选择命令。</p>
+      <pre>py -3 -m pip install -r sim/requirements.txt</pre>
+      <p>PX4</p><pre>py -3 sim/drone_bridge.py --connection udpin:127.0.0.1:14550</pre>
+      <p>ArduPilot</p><pre>py -3 sim/drone_bridge.py --connection udpin:127.0.0.1:14552</pre>
+      <p>仅演示桥接</p><pre>py -3 sim/drone_bridge.py --demo</pre>
+      <a href="../docs/DRONE-SITL.md" target="_blank" rel="noopener">完整接入说明 ↗</a>
+    </details>
+    <div class="controls"><button id="connect" class="primary">连接遥测</button><button id="disconnect" disabled>返回本地仿真</button></div>
+  </dialog>
+<script>if(window.MICROMOUSE_STATIC){const b=document.getElementById('connect');b.disabled=true;b.title='遥测连接需在本机启动完整项目';document.getElementById('bridge-status').textContent='在线版使用浏览器仿真；实体设备与 SITL 遥测请下载源码在本机运行。';}</script></body>
+</html>

@@ -1,0 +1,127 @@
+import {chromium} from './tests/inspection-browser.mjs';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {segmentClear} from './drone/planner.js';
+import {optionsFor} from './studio/model.js';
+const base=process.env.PLATFORM_URL||'http://127.0.0.1:4192';
+const b=await chromium.launch({channel:'chrome',headless:true});
+try {
+ for(const [width,height] of [[1006,702],[1280,720],[1440,900],[390,844]]){
+  const page=await b.newPage({viewport:{width,height}});
+  const errors=[];
+  page.on('pageerror',err=>{errors.push(err.message);console.error(err.message);});
+  page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
+  const screen=async name=>{
+    if(name!=='error'){
+      await page.locator('#frame-loading.hidden').waitFor({state:'attached'});
+      await page.waitForTimeout(300);
+    }
+    await page.screenshot({path:'verification/studio-'+width+'-'+name+'.jpg',quality:90});
+  };
+  const studio=page.frameLocator('#world-view');
+  const el=id=>studio.locator('#'+id);
+  const click=id=>el(id).click();
+  const mode=k=>studio.locator('[data-atlas="'+k+'"]').click();
+  const ready=async()=>{await el('s-status').filter({hasText:/航线已生成|采样点|直达/}).waitFor({timeout:12000});};
+  page.setDefaultTimeout(10500);
+  try{
+    await page.goto(base+'/#studio');
+    await ready();await page.waitForTimeout(500);
+    const inView=async id=>{
+      const rect=await el(id).boundingBox();
+      assert(rect&&rect.y>=0&&rect.y+rect.height<=height,id+' must be visible without page scrolling');
+    };
+    await inView('s-next');await inView('s-facts');
+    await screen('model');
+    assert.equal(await el('s-phase').innerText(),'绕行＋越障');
+    await click('s-next');
+    await el('s-play').waitFor();
+    await inView('s-play');await inView('s-facts');
+    await screen('cruise');
+    if(width===1280||width===1006)continue;
+    await click('s-compare');
+    await studio.locator('#s-rank button:enabled').nth(8).waitFor({timeout:30000});
+    await screen('compare');
+    await studio.locator('#s-rank button').nth(1).click();
+    await ready();
+    await el('s-speed').selectOption('4');
+    await click('s-play');
+    await el('s-phase').filter({hasText:/越障飞行|爬升避障/}).waitFor({timeout:21000});
+    await screen('flying');
+    await click('s-play');
+    await el('s-height').fill('27');await el('s-height').press('Enter');
+    await el('s-status').filter({hasText:'巡航 27 m'}).waitFor();
+    await el('s-speed').selectOption('32');await click('s-play');
+    await el('s-phase').filter({hasText:'已抵达'}).waitFor({timeout:30000});
+    await mode('studio');
+    await el('s-source').selectOption('blank');
+    await ready();
+    await click('s-size');
+    await el('s-width').fill('150');
+    await studio.locator('#s-bounds-form [type=submit]').click();
+    await el('s-bounds-error').filter({hasText:'越界'}).waitFor();
+    await studio.locator('[data-extent="2000,1500"]').click();
+    await studio.locator('#s-bounds-form [type=submit]').click();
+    await ready();
+    assert.match(await el('s-summary').innerText(),/2,000 × 1,500/);
+    await click('s-undo');await ready();
+    await studio.locator('[data-camera=top]').click();
+    await studio.locator('[data-brush=build]').click();
+    const vp=el('s-view');
+    const rect=await vp.boundingBox();
+    const point=(x,y)=>[rect.x+rect.width*x,rect.y+rect.height*y];
+    await page.mouse.move(...point(.47,.4));await page.mouse.down();
+    await page.mouse.move(...point(.53,.6),{steps:5});await page.mouse.up();
+    await el('s-summary').filter({hasText:'1 栋'}).waitFor();
+    await ready();
+    await studio.locator('[data-brush=select]').click();
+    await page.mouse.click(...point(.5,.5));
+    await el('s-object').filter({hasText:'楼体 01'}).waitFor();
+    await el('m-h').fill('95');await el('m-h').press('Tab');
+    await ready();
+    await studio.locator('[data-brush=stop]').click();
+    await page.mouse.click(...point(.37,.42));
+    await el('s-count').filter({hasText:'3'}).waitFor();
+    await ready();
+    const download=page.waitForEvent('download');
+    await click('s-download');
+    const file=await (await download).path();
+    const {model,lastPlan}=JSON.parse(await readFile(file,'utf8'));
+    assert.equal(model.buildings[0].h,95);
+    assert.equal(model.points.length,3);
+    const options=optionsFor(model);
+    assert(lastPlan.path.slice(1).every((p,i)=>segmentClear(lastPlan.path[i],p,options.obstacles,options.clearance)));
+    await click('s-undo');await ready();
+    await el('s-file').setInputFiles({name:'scene.json',mimeType:'application/json',buffer:await readFile(file)});
+    await el('s-count').filter({hasText:'3'}).waitFor();
+    await ready();await mode('world');
+    await el('connect').waitFor();await screen('amap');
+    await click('build-here');await ready();
+    await click('s-footprints');await click('s-sample');
+    await el('s-summary').filter({hasText:'5 栋'}).waitFor();
+    await ready();await screen('dalian');
+    await mode('world');
+    await el('scene').selectOption('bj');
+    await click('build-here');await ready();
+    assert.equal(await el('s-kind').innerText(),'高德选区');
+    await mode('world');
+    assert.equal(await el('scene').inputValue(),'bj');
+    await mode('editor');
+    const edit=page.frameLocator('#workbench-frame');
+    await edit.locator('[data-lab=studio]').waitFor();
+    await screen('editor');
+    await edit.locator('[data-lab=studio]').click();
+    await el('s-source').selectOption('grid');
+    await ready();await screen('grid');
+    assert.equal(await el('s-kind').innerText(),'网格转换');
+    await mode('cruise');await ready();
+    assert.equal(await el('s-kind').innerText(),'网格转换');
+    assert.equal(await el('s-view').evaluate(el=>el.ownerDocument.body.scrollWidth<=el.ownerDocument.documentElement.clientWidth+1),true);
+    console.log(width,'model, nine algorithms, simulated flight, in-flight altitude, building edits, JSON, map and 2D handoff OK');
+  }catch(error){
+    await screen('error').catch(()=>{});
+    console.log((await studio.locator('body').innerText({timeout:1000}).catch(()=>'' )).slice(0,500));
+    throw error;
+  }finally{await page.close();assert.deepEqual(errors,[]);}
+ }
+}finally{await b.close();}

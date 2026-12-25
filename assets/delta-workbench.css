@@ -1,0 +1,264 @@
+/* DELTA / MICROMOUSE WORKBENCH
+ * Load AFTER arena-workbench.html's existing styles.
+ * Presentation only: no layout contracts, data attributes or canvas pixels changed.
+ * Screen-scoped so the workbench's original light print stylesheet stays effective.
+ */
+@media screen {
+  :root {
+    color-scheme: dark;
+    --delta-green: #0ff796;
+    --delta-green-hover: #60ffbb;
+    --delta-bg: #080b0a;
+    --delta-surface: #111715;
+    --delta-surface-raised: #19211e;
+    --delta-border: #34423b;
+    --delta-text: #eef5f1;
+    --delta-sub: #b2c2b9;
+    --delta-muted: #91a69a;
+    --arena: var(--delta-bg);
+    --surface: var(--delta-surface);
+    --surface2: var(--delta-surface-raised);
+    --metal: #293830;
+    --accent: var(--delta-green);
+    --accent-strong: var(--delta-green-hover);
+    --accent-ink: #041d11;
+    --ink: var(--delta-text);
+    --sub: var(--delta-sub);
+    --muted: var(--delta-muted);
+    --blue: var(--delta-green);
+    --blue2: var(--delta-green-hover);
+    --line: var(--delta-border);
+    --pale: #15231c;
+    --sh: none;
+  }
+
+  html, body {
+    background: var(--delta-bg);
+    color: var(--delta-text);
+    scrollbar-color: #4a6657 #101612;
+  }
+  body {
+    background-image: radial-gradient(ellipse at 94% 0%, #0ff7960a, transparent 44%);
+    font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  }
+  body ::selection { background: #0ff796; color: #041d11; }
+  body a { color: var(--delta-green); }
+  body h1, body h2, body h3 { color: var(--delta-text); }
+  body button, body input, body select, body textarea { color: inherit; }
+  body :is(button, a, input, select, textarea, canvas):focus-visible {
+    outline: 2px solid var(--delta-green);
+    outline-offset: 3px;
+  }
+  body button:disabled { opacity: .46; }
+  body :is(.muted, .loading, .empty, .fieldnote, .field, .check, .seek,
+    .v3-label, .v3-small, .legend, .frame-label, .lane-state) { color: var(--delta-sub); }
+  body .empty b { color: var(--delta-text); }
+
+  /* Top navigation and the existing responsive workspace drawer. */
+  body #top {
+    background: #090e0bf5;
+    border-bottom: 1px solid #35473c;
+    box-shadow: 0 8px 24px #0005;
+  }
+  body :is(.arena-brand, .brand b) { color: #f4fff8; }
+  body :is(.arena-brand small, .brand small) { color: #9eb6a7; }
+  body .arena-nav { color: #bacac1; border-bottom-color: transparent; }
+  body .arena-nav:hover,
+  body .arena-nav.is-current,
+  body .arena-tools.is-current {
+    color: var(--delta-green);
+    border-bottom-color: var(--delta-green);
+    background: #0ff79608;
+  }
+  body .arena-runtime {
+    color: #c8d9cf;
+    background: #101a14;
+    border-color: #354c3f;
+  }
+  body .arena-runtime i { background: var(--delta-green); box-shadow: 0 0 9px #0ff79665; }
+  body .arena-mob { background: #10251a; border-color: #3b7051; color: var(--delta-green); }
+  body #side { border-color: var(--delta-border); }
+  body #side .arena-drawer {
+    background: #101813fa;
+    border: 1px solid #45634f;
+    box-shadow: 0 14px 54px #000a;
+  }
+  body .arena-drawer-head { color: var(--delta-green); }
+  body .arena-drawer .secondary { background: #17201a; border-color: #34463a; color: #d5e4da; }
+  body .arena-drawer .secondary:hover,
+  body .arena-drawer .secondary.is-current { background: #173626; border-color: #0ff796; color: #83ffbf; }
+  body .rail-caption, body .ver { color: #9eb5a7; }
+  body .nav { color: #c3d5c9; border-radius: 2px; }
+  body .nav:hover { color: #81ffbf; background: #14271c; }
+  body .nav.on { color: #061c10; background: #0ff796; border-color: #0ff796; box-shadow: none; }
+  body .rail-art { color: #b3cbbb; border-color: #344d3d; background: linear-gradient(130deg, #15221a, #213d2a); }
+  body .rail-art b { color: var(--delta-green); }
+
+  /* Page banners, cards and section headings. */
+  body :is(.section, .arena-stage, .arena-standings) {
+    background: var(--delta-surface);
+    border-color: var(--delta-border);
+    border-radius: 2px;
+    box-shadow: none;
+  }
+  body .sec-head {
+    background: linear-gradient(110deg, #1c2821, #151e19);
+    color: #e7f2eb;
+    border-bottom-color: #35483b;
+  }
+  body :is(.sec-head .ico, .v3-head .ico, .kpi label .ico) { color: var(--delta-green); }
+  body :is(.arena-page-heading, .hero, .v3-hero) {
+    background: linear-gradient(105deg, #111a14, #1b2c20 75%, #204631);
+    border-color: #3b5a46;
+  }
+  body .arena-page-heading h1, body .arena-heading-content h1 { color: #f0fff5; }
+  body :is(.arena-heading-content p, .pagehead p, .v3-head p, .hero p, .v3-hero p) { color: #b8ccbf; }
+  body :is(.arena-page-tick, .arena-page-tick b, .kicker, .crumb, .crumb strong,
+    .v3-head .kicker, .arena-overline, .arena-textlink) { color: var(--delta-green); }
+  body .arena-page-tick span, body .arena-overline span { background: var(--delta-green); }
+  body .arena-motif {
+    background: repeating-linear-gradient(90deg, #0ff79612, #0ff79612 3px, transparent 3px, transparent 19px);
+  }
+  body :is(.kpi label, .kpi small, .metric span, .race-v3 .lane-aside .metric, .lane-aside h3) { color: #b2c7ba; }
+  body :is(.kpi strong, .metric strong, .race-v3 .lane-aside .metric strong) { color: #c0ffdb; }
+  body .metric { border-bottom-color: #2c3a31; }
+  body .actionstrip { background: #111b15; }
+  body :is(.tagbar, .legend-box, .v3-section + .v3-section, .v3-nav-divider) { border-color: #34453a; }
+
+  /* Action hierarchy and status colors stay distinct from algorithm colors. */
+  body .btn {
+    background: #1a251e;
+    border: 1px solid #425748;
+    color: #e1eee5;
+    border-radius: 2px;
+    box-shadow: none;
+    text-shadow: none;
+  }
+  body .btn:hover:not(:disabled) { background: #243d2c; color: #f0fff6; border-color: #76b88c; }
+  body .btn.primary, body .btn.green {
+    color: #032515;
+    background: var(--delta-green);
+    border-color: var(--delta-green);
+    box-shadow: inset 0 0 0 1px #ffffff15;
+  }
+  body .btn.primary:hover:not(:disabled), body .btn.green:hover:not(:disabled) {
+    background: var(--delta-green-hover); border-color: var(--delta-green-hover); color: #032515;
+  }
+  body .btn.soft, body .btn.sel { color: #77ffb9; background: #143a26; border-color: #3c9562; }
+  body .btn.danger { color: #ffb4ad; border-color: #80504a; background: #2c1b1a; }
+  body :is(.pill, .status) { background: #18231c; color: #bdd0c3; border-color: #3b5042; border-radius: 2px; }
+  body .pill b { color: #e6f7ec; }
+  body .status.good, body .badgeLive { color: #83ffc0; background: #143a26; border-color: #3b7d53; }
+  body .status.bad { color: #ffd399; background: #35291a; border-color: #80633a; }
+  body .badge { background: #1e3929; color: #a2f8c6; border-radius: 2px; }
+  body .badge.ok, body .badge.good { background: #17442c; color: #94ffbf; }
+  body .badge.warn { background: #48361d; color: #ffdc9a; }
+  body .badge.err, body .badge.bad { background: #4a2526; color: #ffc0ba; }
+  body .v3-chip { background: #0ff796; color: #052b18; border-radius: 2px; box-shadow: none; }
+  body .v3-chip span { border-color: #085b32; }
+  body .v3-preview-note { background: #183125; border-color: #3c6d4f; color: #b0f4cd; }
+
+  /* Forms and tabs retain native keyboard and pointer behavior. */
+  body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), select, textarea),
+  body .field input:not([type=checkbox]):not([type=range]),
+  body .field select, body .compact, body .v3-agent input {
+    background: #0c1510; color: #e4f3e9; border: 1px solid #46614e; border-radius: 2px;
+  }
+  body :is(input, textarea)::placeholder { color: #91aa99; opacity: 1; }
+  body option { background: #142019; color: #e4f3e9; }
+  body input[type=range], body .field input[type=range], body .check input,
+  body input[type=checkbox], body input[type=radio] { accent-color: #0ff796; }
+  body .v3-slider { color: #bfd3c6; }
+  body .v3-slider output { color: #65ffb1; }
+  body .v3-tabs { background: #101a14; border-color: #344e3e; border-radius: 2px; }
+  body .v3-tab { color: #b6ccbe; border-radius: 1px; }
+  body .v3-tab:hover { color: #88ffc1; }
+  body .v3-tab[aria-selected=true] { color: #0ff796; background: #183b27; border-color: #45865c; box-shadow: none; }
+  body :is(.v3-scene, .worktile, .algo-btn) { color: #e0eee5; background: #18231c; border-color: #3a5041; border-radius: 2px; }
+  body .v3-scene small { color: #adc4b5; }
+  body .v3-scene:hover, body .algo-btn:hover, body .algo-btn.sel { color: #9affc8; background: #1d3b29; border-color: #54a773; }
+
+  /* Canvas frames only: never filter/recolor the drawn maze or semantic legend. */
+  body :is(.board, .v3-board, .bigboard, .lab-board) {
+    background: #090f0c;
+    border: 1px solid #3a5143;
+    border-radius: 2px;
+    box-shadow: inset 0 0 24px #0004;
+  }
+  body .lane .sec-head { border-top-color: var(--lane); }
+  body .lane .sec-head .tag-num { background: #18251e; color: var(--lane); border: 1px solid #506556; border-radius: 2px; }
+  body .progress { background: #29392e; border-radius: 1px; }
+  body .progress i { border-radius: 1px; }
+  body .chart svg text, body .v3-mini-graph svg text { fill: #bed0c4; }
+  body .chart svg .axis, body .v3-mini-graph .axis { stroke: #3a4c40; }
+  body .v3-palette { border-color: #4b7059; background: linear-gradient(90deg, #13251a, #317047, #90f3b7); }
+
+  /* Results, tables, logs and readable semantic feedback. */
+  body .tablewrap { background: #111a14; scrollbar-color: #577a63 #111a14; }
+  body .tablewrap thead, body th { background: #213228; color: #d5f4df; }
+  body td, body th { border-bottom-color: #34483b; }
+  body tbody tr { color: #d9e8df; }
+  body tbody tr:nth-child(even) { background: #18251d; }
+  body .v3-table tbody tr[data-pick]:hover { background: #224b32; }
+  body .rankfirst { background: #214d33 !important; color: #c7ffde; }
+  body .timeline div { color: #d1e7d8; background: #18281e; border-color: #3d5947; border-radius: 2px; }
+  body .timeline b { color: #7effbb; }
+  body .v3-lab-result { color: #9bffc9; background: #163723; }
+  body .v3-success { color: #b2fbd0; background: #173c27; border-color: #477b57; }
+  body .v3-warning { color: #ffe0ae; background: #382b1b; border-color: #8a693b; }
+  body #toast { color: #d2ffe3; background: #153422; border-color: #57956c; box-shadow: 0 8px 30px #0008; }
+  body #toast.err { color: #ffd2cc; background: #492626; border-color: #9b5e56; }
+  body .arena-match { background: #17271c; border-color: #3c654c; border-left-color: #0ff796; }
+  body .arena-match-index { color: #0ff796; background: #103c24; border-color: #4b8960; }
+  body .arena-match-title strong, body .arena-stage-lead h2 { color: #e4ffed; }
+  body .arena-match-title small, body .arena-stage-lead span { color: #aac7b6; }
+  body .arena-match-facts span { background: #101b14; border-color: #3c5343; color: #bfd3c6; }
+  body .arena-match-facts b { color: #9affc5; }
+  body .arena-stage-lead i { background: #0ff796; }
+
+  /* Overview artwork and module cards, when opened inside the workbench. */
+  body .arena-hero { background: linear-gradient(103deg, #0b120e 18%, #183123 65%, #23543a 120%); border-bottom-color: #41684e; }
+  body .arena-hero::before { background: repeating-linear-gradient(0deg, #0ff79612 0 1px, transparent 1px 31px), repeating-linear-gradient(90deg, #0ff79612 0 1px, transparent 1px 31px); }
+  body .arena-hero-ink { background: radial-gradient(ellipse at 60% 67%, #0ff79620, transparent 60%); }
+  body .arena-hero-fade { background: linear-gradient(91deg, #080b0a 2%, #0b150e 25%, #0f201599 44%, transparent 74%), linear-gradient(0deg, #080b0ae3, transparent 38%); }
+  body .arena-hero h1 { color: #f1fff5; }
+  body .arena-hero h1 span { color: #0ff796; }
+  body .arena-hero p, body .arena-results p { color: #bfd3c6; }
+  body .arena-overline b, body .arena-hero-caption { color: #a9c6b4; }
+  body .arena-hero-caption strong { color: #63ffae; }
+  body .arena-statband { background: #101b14; border-color: #3a5945; border-top-color: #0ff796; box-shadow: 0 7px 22px #0006; }
+  body .arena-stat + .arena-stat { border-left-color: #344c3c; }
+  body .arena-stat span { color: #c2d8ca; }
+  body .arena-stat strong, body .arena-front-section h2 { color: #effff4; }
+  body .arena-stat small { color: #91b29d; }
+  body .arena-module { background: linear-gradient(116deg, #142019, #1e3527); border-color: #385741; color: #e6f8ec; }
+  body .arena-module:hover { background: linear-gradient(116deg, #193024, #225139); border-color: #0ff796; }
+  body .arena-module-top, body .arena-module-copy span { color: #b6cdbd; }
+  body .arena-module-copy small, body .arena-module > .ico { color: #0ff796; }
+  body .arena-module-art i { border-color: #3d9b62; background: repeating-linear-gradient(90deg, #0ff79612 0 1px, transparent 1px 11px); }
+  body .arena-module-art i:nth-child(3), body .module-planner i:nth-child(2) { border-color: #0ff796; }
+  body .arena-results, body .arena-footer { border-color: #344d3b; }
+  body .arena-footer { color: #a0baaa; }
+  body .arena-ranking-row { color: #dbefe2; border-bottom-color: #344d3b; }
+  body .arena-ranking-row b { color: #0ff796; }
+  body .arena-ranking-row.headings { color: #b5d1bf; background: #1a3022; }
+  body .arena-score small { color: #a7c2b1; }
+  body .is-base { fill: #173723; stroke: #498663; }
+  body .is-plinth { fill: #080f0b; stroke: #31583e; }
+  body .is-floor { fill: #29523965; stroke: #75bf8b42; }
+  body .under-wall { fill: #142c1d; }
+  body .is-route { fill: #0ff79636; stroke: #0ff796; }
+  body .is-wall-a { fill: #173323; stroke: #4a7d5a; }
+  body .is-wall-b { fill: #244c32; stroke: #66956f; }
+  body .is-wall-top { fill: #4b805b; stroke: #8ac799; }
+  body .is-line { stroke: #0ff796; }
+  body .is-line-glow { stroke: #0ff796; }
+
+  @media (max-width: 650px) {
+    body .arena-stat:nth-child(n+3) { border-top-color: #344c3c; }
+    body .arena-hero-fade { background: linear-gradient(90deg, #0b150ef0, #12271b92 52%, transparent), linear-gradient(0deg, #080b0ac9, transparent 45%); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    body .btn, body .arena-nav, body .v3-tab, body .v3-scene { transition: background-color .14s ease, border-color .14s ease, color .14s ease; }
+  }
+}

@@ -1,0 +1,95 @@
+#ground-summary:empty { display:none; }
+#ground-summary {
+  margin:12px 0;
+  color:var(--mg-ink);
+  font-size:12px;
+  line-height:1.5;
+  font-variant-numeric:tabular-nums;
+}
+#ground-summary :is(.td-facts,.td-legend) {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px 12px;
+}
+#ground-summary .td-facts {
+  color:#5e5148;
+  margin-bottom:8px;
+}
+#ground-summary .td-flow {
+  padding-top:9px;
+  border-top:1px solid #462b151f;
+}
+#ground-summary summary {
+  font-weight:600;
+  cursor:pointer;
+}
+#ground-summary summary::marker { color:var(--mg-rust); }
+#ground-summary summary strong {
+  float:right;
+  color:var(--mg-rust);
+  font-weight:600;
+}
+#ground-summary .td-strip {
+  display:flex;
+  height:7px;
+  margin:10px 0 7px;
+  border-radius:6px;
+  overflow:hidden;
+  box-shadow:0 1px 0 #fffc;
+}
+#ground-summary .td-strip i { flex-basis:0; }
+#ground-summary .td-legend {
+  color:#4a403a;
+  font-size:11px;
+}
+#ground-summary :is(.td-legend span,.td-level) {
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+#ground-summary :is(.td-legend span,.td-level)::before {
+  content:'';
+  background-color:var(--flow);
+  height:7px;
+  width:7px;
+  border-radius:50%;
+  box-shadow:inset 0 0 0 1px #361b0c12;
+}
+#ground-summary .td-note {
+  display:block;
+  margin-top:5px;
+  color:#6b5d52;
+  font-size:11px;
+}
+#ground-summary .td-segments {
+  max-height:180px;
+  overflow:auto;
+  scrollbar-width:thin;
+  list-style:none;
+  padding:4px;
+  margin:8px 0 0;
+  border-radius:12px;
+  background:#fffaf389;
+  box-shadow:inset 0 0 0 1px #50351d16;
+}
+#ground-summary .td-segment {
+  display:grid;
+  align-items:center;
+  grid-template-columns:minmax(0,1fr) auto auto;
+  gap:8px;
+  width:100%;
+  min-height:34px;
+  padding:5px 6px;
+  text-align:left;
+  font-size:12px;
+  white-space:nowrap;
+}
+#ground-summary .td-road {
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#ground-summary :is(summary,.td-segment):focus-visible {
+  outline:2px solid var(--mg-rust);
+  outline-offset:1px;
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><script src="assets/site-mode.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3ee"><title>迷宫鼠 · MICROMOUSE OPS</title><meta name="description" content="迷宫鼠路径规划与自主导航实验平台"><link rel="stylesheet" href="platform.css"><link rel="stylesheet" href="glass.css"><link rel="stylesheet" href="plus/portal.css"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23d4521c' d='M5 53 30 8h12L17 53zm20 0 22-39h12L37 53z'/%3E%3C/svg%3E"><style>@media(max-width:600px){.top-actions .site-guide{display:none}}</style></head>
+<body><a class="skip" href="#operations">跳至实验任务</a>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="迷宫鼠平台首页">
+    <svg viewBox="0 0 64 55" aria-hidden="true"><path d="M2 49 27 5h12L14 49zm22 0L47 9h12L36 49z"/></svg>
+    <span>MICROMOUSE<small>迷宫鼠 · 自主导航实验平台</small></span>
+  </a>
+  <nav class="top-actions" aria-label="常用工具"><a class="device-link site-guide" href="online.html">在线版说明 ↗</a>
+    <span class="engine-state"><span class="live-dot"></span><span id="engine-label">BROWSER</span></span>
+    <a class="device-link" href="devices/">设备接入 <span>↗</span></a>
+    <button data-work="editor">环境建模 <span>↗</span></button>
+    <button data-work="history">实验档案 <span>↗</span></button>
+    <button class="icon-button" data-work="settings" aria-label="系统设置">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l.7 2.4 1.7 1 2.4-.6 2 3.5-1.7 1.8v1.8l1.7 1.8-2 3.5-2.4-.6-1.7 1L14 21h-4l-.7-2.4-1.7-1-2.4.6-2-3.5 1.7-1.8v-1.8L3.2 9.3l2-3.5 2.4.6 1.7-1z"/><circle cx="12" cy="12" r="3.2"/></svg>
+    </button>
+    <button class="menu-button" aria-label="展开导航" aria-expanded="false" aria-controls="site-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </nav>
+</header>
+<main>
+<section class="hero chapter" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-map" aria-hidden="true"><img src="assets/maze-isometric.svg" alt=""></div>
+  <div class="hero-shade"></div>
+  <div class="hero-visual">
+    <a class="sim-caption" href="drone/#sitl" aria-label="打开 PX4 或 ArduPilot 仿真遥测设置"><span>PX4 / ArduPilot</span> <i></i> 仿真遥测 ↗</a>
+    <svg class="altimeter" viewBox="0 0 680 400" aria-hidden="true">
+      <defs><linearGradient id="scan" x2="0" y2="1"><stop stop-color="#d4521c" stop-opacity=".2"/><stop offset="1" stop-color="#d4521c" stop-opacity=".01"/></linearGradient></defs>
+      <ellipse cx="338" cy="328" rx="116" ry="39" stroke-dasharray="2 7" stroke-width="3"/>
+      <ellipse cx="338" cy="328" rx="92" ry="31" stroke-opacity=".48"/>
+      <path d="M329 224 246 328q95 60 184 0l-84-104z" stroke="none" fill="url(#scan)"/>
+      <path d="M338 257v72" stroke-dasharray="3 5"/>
+    </svg>
+    <a class="airframe-link" href="drone/" aria-label="进入无人机 3D 巡检"><canvas id="airframe" aria-hidden="true"></canvas></a>
+  </div>
+  <div class="hero-content">
+    <p class="eyebrow">AUTONOMOUS NAVIGATION</p>
+    <h1><span>迷宫鼠</span><strong>MICROMOUSE OPS</strong></h1>
+    <p class="hero-subtitle">穿越未知边界，寻找最优路径</p>
+    <div class="hero-cta">
+      <a class="primary" href="drone/" data-work="drone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/><circle cx="5" cy="5" r="3.5"/><circle cx="19" cy="19" r="3.5"/><circle cx="5" cy="19" r="3.5"/><circle cx="19" cy="5" r="3.5"/><path d="M9 9h6v6H9Z" fill="currentColor"/></svg>
+        无人机 3D 巡检 <span>↗</span>
+      </a>
+      <button class="secondary" data-work="race">进入竞速中心 <span>↗</span></button>
+      <button class="secondary" data-work="planner">三维路径规划 <span>↗</span></button>
+      <button class="secondary" data-work="world">高德地图 <span>↗</span></button>
+      <button class="work-link" data-work="home">打开完整工作台 <span>＋</span></button>
+      <button id="hero-play" aria-label="播放真实搜索演示"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5 16 12l-6 3.5Z" fill="currentColor"/></svg>搜索演示</button>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-stats">
+      <span><b id="workspace-count">14</b>实验工作区</span>
+      <span><b>09</b>静态规划算法</span>
+      <span><b>04</b>同步对照赛道</span>
+    </div>
+    <span class="map-key">ENV 01 <i></i> STANDARD MAZE <b>20 × 30</b></span>
+  </div>
+</section>
+<section class="operations chapter" id="operations"><header class="section-heading" data-ghost="OPERATIONS"><p class="eyebrow">MISSION CONTROL / 01</p><h2>实验任务</h2><a href="online.html">在线版功能与本地启动说明 ↗</a><span>从地图出发，让每一次决策都有迹可循。</span></header><div class="filter-tabs" role="tablist" aria-label="实验分类"><button class="active" role="tab" aria-selected="true" data-filter="all">精选任务</button><button role="tab" aria-selected="false" data-filter="core">基础实验</button><button role="tab" aria-selected="false" data-filter="advanced">进阶导航</button><button role="tab" aria-selected="false" data-filter="system">分析管理</button></div><div class="operation-cards" id="operation-cards"></div><button class="outline-button" id="all-workspaces" aria-expanded="false" aria-controls="workspace-grid">查看全部工作区 <span>＋</span></button><div class="workspace-grid" id="workspace-grid" hidden></div></section>
+<section class="mode-section chapter" id="modes"><header class="section-heading" data-ghost="GAME MODES"><p class="eyebrow">EXPERIMENT MODES / 02</p><h2>探索模式</h2></header><div class="mode-art"><img id="mode-art" src="assets/maze-isometric.svg" alt="模式地图"></div><div class="feature-layout"><div class="feature-list" id="mode-list" role="tablist" aria-label="选择实验模式"></div><article class="feature-detail" id="mode-detail"></article></div><span class="section-coordinate">ENV / 20.30 — START [0,0] → GOAL [19,29]</span></section>
+<section class="algorithm-section chapter" id="algorithms"><header class="section-heading" data-ghost="ALGORITHMS"><p class="eyebrow">SEARCH SPECIALISTS / 03</p><h2>算法阵列</h2></header><div class="algorithm-art"><img id="algorithm-art" src="assets/algorithm-manhattan.svg" alt="算法真实搜索轨迹"></div><div class="feature-layout"><div class="feature-list algorithm-list" id="algorithm-list" role="tablist" aria-label="选择算法"></div><article class="feature-detail algorithm-detail" id="algorithm-detail"></article></div><span class="section-coordinate">TRACE DATA / 预录基准 · 浏览器工作台可重新求解</span></section>
+<section class="systems-section chapter" id="systems"><header class="section-heading" data-ghost="SYSTEMS"><p class="eyebrow">AUTONOMOUS SYSTEMS / 04</p><h2>导航系统</h2></header><div class="system-layout"><button type="button" class="system-preview" data-work="drone" aria-label="打开无人机 3D 巡检"><span class="preview-bar"><span class="live-dot"></span><span id="preview-label">ENVIRONMENT LAB</span><span>LIVE WORKSPACE ↗</span></span><img id="system-image" loading="lazy" src="assets/screen-drone.png" alt="无人机巡检界面"><span class="preview-corner"></span></button><article class="system-detail" id="system-detail"></article></div><div class="system-tabs" id="system-tabs" role="tablist" aria-label="选择工作区"></div></section>
+<section class="telemetry-section chapter" id="telemetry"><header class="section-heading" data-ghost="TELEMETRY"><p class="eyebrow">PERFORMANCE INTELLIGENCE / 05</p><h2>实验情报</h2><span>同一地图、四邻域、单位代价下的预录求解结果。</span></header><div class="telemetry-layout"><div class="telemetry-lead"><p class="eyebrow">STANDARD BENCHMARK</p><h3>每一毫秒<br>都有<span>路径可循。</span></h3><p>把搜索过程变成可比较的数据。查看节点扩展、路径长度与独立求解耗时，进入实验室追踪每一步决策。</p><button class="primary" data-work="bench">查看实验分析 <span>↗</span></button><button class="text-button" data-work="lab">打开算法实验室 →</button></div><div class="telemetry-board"><div class="board-heading"><span>ALGORITHM COMPARISON</span><span>PYTHON / RECORDED</span></div><div id="benchmark-rows"></div><div class="board-note">20 × 30 标准分区迷宫 · 相同起终点<br>展示为 Python 预录耗时；编辑地图后使用浏览器计算。</div></div></div></section>
+</main><footer><a class="brand" href="#home"><svg viewBox="0 0 64 55"><path d="M2 49 27 5h12L14 49zm22 0L47 9h12L36 49z"/></svg><span>MICROMOUSE<small>SEARCH · COMPARE · VERIFY</small></span></a><p>迷宫鼠路径规划与自主导航实验平台<br><span>地图、算法、实验记录存储于当前浏览器。</span></p><button data-work="settings">系统设置 ↗</button><a href="#home">返回顶部 ↑</a></footer>
+<nav id="site-nav" class="bottom-nav" aria-label="分区导航"><div class="bottom-links"><a href="#home" class="active">首页</a><a href="#operations">任务</a><a href="#modes">模式</a><button class="launch-center" data-work="race"><svg viewBox="0 0 20 20" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M5 4a1 1 0 0 1 1.5-.86l10 6a1 1 0 0 1 0 1.72l-10 6A1 1 0 0 1 5 16Z"/></svg><span>启动实验</span></button><a href="#algorithms">算法</a><a href="#systems">系统</a><a href="#telemetry">情报</a></div></nav>
+<dialog id="workbench" class="workbench-dialog" aria-labelledby="workbench-title"><header><div><p class="eyebrow">MICROMOUSE / LIVE WORKSPACE</p><h2 id="workbench-title">完整工作台</h2></div><div class="workbench-tools"><a href="arena-workbench.html#home" target="_blank" id="standalone" rel="noopener">独立窗口 ↗</a><button id="workbench-close" aria-label="关闭工作台">×</button></div></header><nav id="workbench-tabs" aria-label="工作区导航"></nav><div class="frame-loading" id="frame-loading" role="status"><span>正在连接实验工作区…</span></div><iframe id="workbench-frame" src="about:blank" title="迷宫鼠完整交互工作台"></iframe><iframe allowfullscreen id="world-view" title="高德地图与路线规划" hidden></iframe></dialog>
+<dialog id="demo-dialog" class="demo-dialog" aria-labelledby="demo-title"><header><div><p class="eyebrow">SEARCH TRACE / A* MANHATTAN</p><h2 id="demo-title">看见每一次搜索</h2></div><button id="demo-close" aria-label="关闭演示">×</button></header><canvas id="demo-canvas" aria-label="A星真实预录搜索过程"></canvas><div class="demo-control"><button id="demo-toggle" class="primary">暂停回放 Ⅱ</button><span id="demo-progress">0 / 0</span><button data-work="planner" class="secondary">亲自规划 ↗</button></div></dialog>
+<div id="toast" role="status"></div><script src="assets/demo-data.js"></script><script type="module" src="plus/portal.js"></script></body></html>

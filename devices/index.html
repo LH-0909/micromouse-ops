@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><script src="../assets/site-mode.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设备接入 · MICROMOUSE OPS</title>
+<link rel="stylesheet" href="../glass.css"><link rel="stylesheet" href="console.css"><link rel="icon" href="data:,">
+</head><body>
+<header>
+  <a class="brand" href="../" aria-label="返回平台首页"><svg viewBox="0 0 64 55" aria-hidden="true"><path d="M2 49 27 5h12L14 49zm22 0L47 9h12L36 49z"/></svg>MICROMOUSE</a>
+  <nav><a id="groundTab" href="#robot">迷宫鼠</a><a id="flightTab" href="#flight">无人机</a></nav>
+  <a id="docs" href="../docs/DEVICES.md" target="_blank" rel="noopener">接入说明 ↗</a>
+</header>
+<main>
+  <div class="intro"><div><small>MICROMOUSE OPS　/　DEVICE LINK</small><h1>设备接入</h1></div>
+    <div class="source"><span id="source">正在检查本机服务</span><strong id="phase" role="status">查询中</strong></div></div>
+  <div class="layout">
+    <div class="stack">
+      <section class="screen">
+        <div class="plothead"><div><small id="plotLabel">ROUTE　/　01</small><h2 id="scene">任务预览</h2></div>
+          <div class="legend"><span>规划</span><span>回传</span></div></div>
+        <div class="viewport"><canvas id="plot" role="img" aria-label="规划路线和设备回传位置"></canvas></div>
+        <div id="captions"></div>
+        <div class="bar"><i id="progress"></i></div>
+      </section>
+      <section class="panel sensors">
+        <div class="row"><h2>遥测数据</h2><span id="fresh">等待首帧</span></div>
+        <div id="readings"></div>
+        <div class="row ack"><span id="receipt">暂无指令回执</span><button id="save" disabled>导出记录 ↓</button></div>
+      </section>
+    </div>
+    <aside class="panel">
+      <section>
+        <h2><em>01</em>通信链路</h2>
+        <div id="mouseLink">
+          <div class="row"><select id="mode" aria-label="连接方式"><option value="demo">本机模拟器</option><option value="serial">USB 串口 · 115200</option><option value="tcp">Wi-Fi · TCP 9412</option></select>
+          <button id="connect">连接设备</button></div>
+          <div id="serial" class="row" hidden><select id="port" aria-label="选择串口"></select><button id="rescan">刷新</button></div>
+          <label id="tcp" hidden>开发板 IPv4 地址<input id="host" spellcheck="false" placeholder="输入隔离实验网内的地址"></label>
+          <p id="mouseHint"></p>
+        </div>
+        <div id="airLink" hidden>
+          <div class="row"><span>本机飞控桥 · 8766</span><button id="probe">检查连接</button></div>
+          <p id="airHint"></p>
+          <label id="tokenField" hidden>控制令牌<input type="password" autocomplete="off" spellcheck="false" id="token" placeholder="仅本页使用，不会保存"></label>
+        </div>
+      </section>
+      <section id="configure">
+        <h2><em>02</em>规划与下发</h2>
+        <div id="gridConfig">
+          <div class="row"><select id="gridSource" aria-label="迷宫来源"><option value="example">课程迷宫 · 6 × 7</option><option value="standard">标准分区 · 20 × 30</option></select><button id="mapFile">导入地图</button></div>
+          <label>路径来源<select id="algo">
+            <option value="manhattan">A* 曼哈顿</option><option value="euclidean">A* 欧几里得</option>
+            <option value="bfs">BFS 广度优先</option><option value="dijkstra">Dijkstra</option>
+            <option value="dfs">DFS 深度优先</option><option value="cost">代价 A*</option>
+          </select></label>
+          <div class="row"><label>单格距离 · mm<input type="number" id="cell" min="20" max="1000" step="1" value="180"></label>
+          <label>初始朝向<select id="heading"><option value="E">向右 · 东</option><option value="S">向下 · 南</option><option value="W">向左 · 西</option><option value="N">向上 · 北</option></select></label></div>
+        </div>
+        <div id="airConfig" hidden>
+          <div class="row"><select id="preset" aria-label="飞行场景"><option value="avoidance">西区低空避障</option><option value="campus">环校巡检</option><option value="core">核心区巡检</option><option value="direct">校区直达</option><option value="city">滨海街区</option></select><button id="modelFile">导入场景</button></div>
+          <label>三维搜索算法<select id="method"></select></label>
+          <div class="row"><label>巡航高度 · m<input type="number" id="alt" min="10" max="120" value="25"></label>
+          <label>障碍净空<select id="clear"><option value="2">2 m</option><option value="4">4 m</option><option value="6">6 m</option></select></label></div>
+        </div>
+        <div id="geo" hidden>
+          <button id="geoFile">导入 WGS84 任务文件</button>
+          <p>仅接受已核对的经纬度与相对 HOME 高度。校区局部坐标和高德选点不可直接下发。</p>
+        </div>
+        <input type="file" id="file" accept=".txt,.json" hidden>
+        <div class="row"><button id="preview">重新规划</button><button class="primary" id="upload" disabled>下发路线</button></div>
+      </section>
+      <section>
+        <h2><em>03</em>任务控制</h2>
+        <div class="row controls"><button class="primary" id="start" disabled>启动</button><button id="pause" disabled>暂停</button><button id="stop" disabled>急停</button></div>
+        <p id="note" role="status" aria-live="polite">先检查路线，再连接设备。</p>
+        <p id="problem" role="alert" hidden></p>
+      </section>
+    </aside>
+  </div>
+  <footer><a href="../#editor">二维地图编辑 ↗</a><a href="../#studio">三维环境建模 ↗</a><a href="../drone/">无人机巡检 ↗</a><a href="../docs/API.md" target="_blank" rel="noopener">API 文档 ↗</a></footer>
+</main>
+<script src="../assets/demo-data.js"></script><script type="module" src="console.js"></script>
+</body></html>

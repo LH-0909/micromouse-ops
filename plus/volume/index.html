@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" data-tone="light">
+<head><script src="../../assets/site-mode.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三维路径规划 · MICROMOUSE</title>
+<link rel="stylesheet" href="../../glass.css">
+<link rel="stylesheet" href="style.css?v=glass1">
+<script type="module" src="lab.js?v=xyz2"></script>
+</head>
+<body>
+<header>
+  <div class="title"><svg viewBox="0 0 32 32" width="31" height="31" aria-hidden="true"><path d="M16 2 29 9 16 16 3 9Z M3 9v14l13 7 13-7V9 M16 16v14 M3 16l13 7 13-7"/></svg><div><h1>三维路径规划</h1><small>SPATIAL SEARCH</small></div></div>
+  <div class="group"><button id="two">二维网格</button><button id="three" aria-pressed="true" disabled>三维空间</button></div>
+  <div class="tools"><button id="tone" title="切换明暗配色">☾ 深色</button><button id="save">导出路径</button><button id="load">导入</button><input id="file" hidden type="file" accept=".json"></div>
+</header>
+<main>
+<aside>
+  <section>
+    <div class="caption"><h2>空间环境</h2><button id="restore">重置场景</button></div>
+    <select id="preset" aria-label="选择空间环境">
+      <option value="terraces">跨层迷宫</option><option value="gates">立体避障</option>
+      <option value="lift">当前二维地图</option><option value="blank">自由空间</option><option value="imported" hidden>导入地图</option>
+    </select>
+    <p id="desc"></p>
+    <div class="ends"><div><span>起</span><code id="start"></code></div><button id="swap" aria-label="交换起终点">⇄</button><div><span>终</span><code id="goal"></code></div></div>
+    <div class="pair"><button id="edit">逐层编辑</button><button id="block">封路重算</button></div>
+  </section>
+  <section>
+    <div class="caption"><h2>搜索算法</h2><button id="compare">九算法对比 ↗</button></div>
+    <select aria-label="选择三维算法" id="algo"></select>
+    <p id="explain"></p>
+    <button class="primary" id="run">▶　开始搜索</button>
+    <button id="race">四算法同步竞速</button>
+  </section>
+  <section id="results">
+    <div class="caption"><h2>求解结果</h2><strong id="status"></strong></div>
+    <div class="metrics"><div>路径长度<b id="length"></b></div><div>升降格数<b id="vertical"></b></div><div>扩展次数<b id="nodes"></b></div><div>求解耗时<b id="time"></b></div></div>
+    <p id="cost"></p>
+  </section>
+</aside>
+<article>
+  <div class="stage">
+    <canvas id="space" aria-label="三维搜索空间，拖动旋转，滚轮缩放，按住 Shift 拖动平移"></canvas>
+    <div class="hud"><span id="dims"></span><span id="cursor"></span></div>
+    <div class="views"><button id="fit">复位</button><button id="top">俯视</button><button id="expand" aria-pressed="false">层间距</button><button id="ghost" aria-pressed="false">透视墙</button></div>
+    <div id="legend" title="路径与搜索树始终在前景显示。按住 Shift 拖动可平移。"><label><input type="checkbox" id="seen" checked> 搜索树</label><span>路径</span><span>高代价</span><span>障碍</span></div>
+    <div id="runners" hidden></div>
+    <div id="message" role="status" hidden></div>
+  </div>
+  <div class="playback">
+    <div class="pair"><button id="play">重播</button><button id="step">单步</button></div>
+    <div class="seek"><div><span id="phase"></span><code id="position"></code></div><input type="range" id="timeline" aria-label="三维搜索回放" min="0" step="1" value="0"></div>
+    <select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option selected value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select>
+  </div>
+</article>
+<section id="editor" hidden>
+  <div class="caption"><h2>体素编辑</h2><button id="done">完成 ×</button></div>
+  <div class="levels"><button id="down" aria-label="下降一层">−</button><b id="height"></b><button id="up" aria-label="上升一层">＋</button></div>
+  <input type="range" id="layer" min="0" value="0" aria-label="高度 Z">
+  <div class="brushes"><button data-brush="start">起点</button><button data-brush="goal">终点</button><button data-brush="0" aria-pressed="true">墙体</button><button data-brush="1">通路</button><button data-brush="6">代价 6</button><button data-brush="-1">留空</button></div>
+  <canvas id="slice" aria-label="当前高度的平面编辑图"></canvas>
+  <code id="xyz">X →　Y ↓</code>
+  <p>选择高度和工具，点击格子修改。相邻两层同位置均为通路时可升降。留空和墙体都不可穿过。</p>
+  <button id="undo">撤销上次修改</button>
+</section>
+</main>
+<dialog id="comparison">
+ <div class="caption"><h2>同图九算法对比</h2><button id="close">关闭 ×</button></div>
+ <p>点击任一结果查看路径。长度为三维几何距离，升降为累计高度变化，耗时不含绘图。代价 A* 优化地形代价，Theta* 允许无障碍直连。</p>
+ <div id="table"></div><button id="csv">导出对比 CSV</button>
+</dialog>
+</body></html>

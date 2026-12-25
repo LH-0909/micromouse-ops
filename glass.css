@@ -1,0 +1,41 @@
+/* Warm porcelain, smoked glass and burnt orange. The orange surface and
+   reading colours differ to keep small labels legible on both backgrounds. */
+:root {
+  --mg-ivory:#f6f3ee;
+  --mg-ink:#171513;
+  --mg-accent:#d4521c;
+  --mg-flame:#ff945a;
+  --mg-rust:#a4370c;
+  --mg-link:#ffb17d;
+  --mg-peach:#ffc28a;
+  --mg-text:#fffaf3;
+  --mg-muted:#d5cbc1;
+  --mg-edge:rgb(255 246 231 / .25);
+  --mg-rule:rgb(251 235 218 / .17);
+  --mg-blur:blur(22px) saturate(125%);
+  --mg-pane:radial-gradient(125% 90% at 0 0,#fff9ec19,transparent 68%),
+    linear-gradient(128deg,rgba(36,33,31,.78),rgba(18,17,17,.8) 55%,rgba(26,23,21,.71));
+  --mg-shadow:inset 0 1px 0 #fff7ee42,inset 1px 0 0 #ffeed914,
+    inset 0 -1px 0 #fff3df0f,0 14px 36px -12px #180b044a,0 3px 9px #13080214;
+  --mg-paper:radial-gradient(105% 80% at 10% 0,#ffffff82,transparent 72%),
+    linear-gradient(124deg,#fffdf9de,#faf7f1bc 68%,#f7f4efd6);
+  --mg-paper-edge:rgb(255 255 255 / .83);
+  --mg-paper-shadow:inset 0 1px 0 #fffffffa,inset 0 -1px 0 #fff9f2b3,
+    0 0 0 1px #37200c0c,0 18px 45px -12px #38200d24,0 3px 8px #3b2a1910;
+  --mg-action:linear-gradient(167deg,#db571c -8%,#c7450c 46%,#b83a08);
+  --mg-action-shadow:inset 0 1px 1px #ffcc9c73,inset 0 -1px 1px #73200040,0 5px 14px #bc3e0c30;
+  --mg-tile:linear-gradient(165deg,#fff4e62e,#fff7eb11);
+  --mg-seam:inset 0 1px 0 #ffffff29,inset 0 0 0 1px #fffaf024;
+  --mg-well:linear-gradient(125deg,#110e0c70,#19151349);
+  --mg-radius:20px;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--mg-pane:linear-gradient(125deg,#302c29,#1d1a18);--mg-paper:linear-gradient(140deg,#fffefa,#f5f2ed);--mg-blur:none}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  :root{
+    --mg-pane:linear-gradient(125deg,#282521,#191715);
+    --mg-paper:linear-gradient(125deg,#fffefa,#f6f3ee);
+    --mg-blur:none;--mg-edge:#b9a99b;--mg-muted:#e9e3de;--mg-rule:#968f88;
+  }
+}

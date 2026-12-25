@@ -1,0 +1,2 @@
+# Python core, command-line tools and unittest use the standard library only.
+# No pip dependencies are required. Python 3.10+ recommended; tested with 3.14.

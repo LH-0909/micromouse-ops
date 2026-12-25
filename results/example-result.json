@@ -1,0 +1,180 @@
+{
+  "algo": "manhattan",
+  "found": true,
+  "path": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    13,
+    20,
+    27,
+    34,
+    41
+  ],
+  "length": 11,
+  "cost": 11,
+  "geometry": 11,
+  "expanded": 12,
+  "total_expanded": 12,
+  "events": [
+    [
+      0,
+      0,
+      11,
+      [
+        1,
+        1,
+        10,
+        7,
+        1,
+        10
+      ]
+    ],
+    [
+      1,
+      1,
+      10,
+      [
+        2,
+        2,
+        9
+      ]
+    ],
+    [
+      2,
+      2,
+      9,
+      [
+        3,
+        3,
+        8
+      ]
+    ],
+    [
+      3,
+      3,
+      8,
+      [
+        4,
+        4,
+        7,
+        10,
+        4,
+        7
+      ]
+    ],
+    [
+      4,
+      4,
+      7,
+      [
+        5,
+        5,
+        6
+      ]
+    ],
+    [
+      5,
+      5,
+      6,
+      [
+        6,
+        6,
+        5
+      ]
+    ],
+    [
+      6,
+      6,
+      5,
+      [
+        13,
+        7,
+        4
+      ]
+    ],
+    [
+      13,
+      7,
+      4,
+      [
+        20,
+        8,
+        3
+      ]
+    ],
+    [
+      20,
+      8,
+      3,
+      [
+        27,
+        9,
+        2
+      ]
+    ],
+    [
+      27,
+      9,
+      2,
+      [
+        34,
+        10,
+        1
+      ]
+    ],
+    [
+      34,
+      10,
+      1,
+      [
+        41,
+        11,
+        0,
+        33,
+        11,
+        2
+      ]
+    ],
+    [
+      41,
+      11,
+      0,
+      []
+    ]
+  ],
+  "visited": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    13,
+    20,
+    27,
+    34,
+    41
+  ],
+  "weight": 1,
+  "weighted": false,
+  "optimal": true,
+  "strategy": "manhattan",
+  "trace_stride": 1,
+  "trace_sampled": false,
+  "trace_enabled": true,
+  "trace_max": 12000,
+  "source": "python-live",
+  "ms": 0.0316,
+  "kb": 2.7890625,
+  "timing_trace": false,
+  "memory_trace": false,
+  "timing_method": "perf_counter_ns",
+  "memory_method": "tracemalloc-peak",
+  "measurement_runs": 3
+}
